@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120b24">
+  <meta name="description" content="SIDO: a hybrid indoor scene dataset of real captures and synthetic scenes, large and densely furnished, where every object is an independent instance.">
+  <title>SIDO · Indoor Scenes, Object by Object</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/sido.css">
+  <script type="importmap">
+  { "imports": { "three": "./lib/three/build/three.module.min.js", "three/addons/": "./lib/three/examples/jsm/" } }
+  </script>
+</head>
+<body class="intro-lock">
+
+  <!-- ======================= INTRO (EASG-style staged overlay) ======================= -->
+  <div class="intro" id="intro" aria-label="Introduction">
+    <canvas class="intro-field" id="intro-field" aria-hidden="true"></canvas>
+    <div class="intro-grid" aria-hidden="true"></div>
+    <button class="intro-skip" id="intro-skip" type="button">Skip intro</button>
+    <div class="intro-inner">
+      <div class="intro-stage" data-stage="0" id="intro-stage">
+        <div class="intro-slide intro-q intro-q-first">
+          <p class="intro-kicker">SIDO</p>
+          <h1>Real indoor worlds are <em>vast</em>,<br>and <em>crowded</em> with objects.</h1>
+          <p class="intro-sub">Scenes up to <b>3,958&nbsp;m²</b> · <b>330</b> spaces · <b>~150,000&nbsp;m²</b> in total</p>
+        </div>
+        <div class="intro-slide intro-cmp">
+          <div class="intro-visual">
+            <svg viewBox="0 0 220 170" role="img" aria-label="A scanned room as one merged mesh">
+              <path class="mono-room" d="M18 120 L110 152 L202 120 L202 52 L110 20 L18 52 Z"/>
+              <path class="mono-blob" d="M48 116 q4-24 22-22 q6-16 22-8 q14-12 26 4 q18-6 22 12 q20 0 18 22 q-2 18-26 20 l-62 0 q-26-2-22-28 Z"/>
+              <path class="mono-blob" d="M120 84 q8-14 24-6 q14 2 12 16 q-2 12-18 12 q-20 0-18-22 Z"/>
+              <text x="110" y="166" text-anchor="middle">one mesh · no objects</text>
+            </svg>
+          </div>
+          <p><span class="intro-label">Real-world scans</span>Realistic appearance and layouts — but released as monolithic geometry. Objects cannot be separated, and carry no collision geometry or mass.</p>
+        </div>
+        <div class="intro-slide intro-cmp">
+          <div class="intro-visual">
+            <svg viewBox="0 0 220 170" role="img" aria-label="A sparse synthetic room">
+              <path class="syn-room" d="M18 120 L110 152 L202 120 L202 52 L110 20 L18 52 Z"/>
+              <rect class="syn-obj" x="62" y="88" width="34" height="20" rx="2"/>
+              <rect class="syn-obj" x="128" y="70" width="22" height="22" rx="2"/>
+              <rect class="syn-obj" x="104" y="112" width="18" height="12" rx="2"/>
+              <text x="110" y="166" text-anchor="middle">separable · but sparse</text>
+            </svg>
+          </div>
+          <p><span class="intro-label">Synthetic scenes</span>Complete object structures — but simplified layouts that lack the object density and the operable scale of real spaces.</p>
+        </div>
+        <div class="intro-slide intro-q intro-q-last">
+          <h2>What if a large, dense scene<br>came apart into <em>independent objects</em>?</h2>
+        </div>
+      </div>
+      <button class="scroll-cue" id="scroll-cue" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+        <span>scroll to explore</span>
+      </button>
+    </div>
+    <div class="intro-progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- ======================= HEADER + RAIL ======================= -->
+  <header class="site-header" id="top">
+    <a class="brand" href="#hero" aria-label="Back to top"><img src="assets/img/mark.svg" alt="" width="22" height="22"><span>SIDO</span></a>
+    <nav class="header-nav" aria-label="Sections">
+      <a href="#watch">Video</a><a href="#overview">Overview</a><a href="#real">SIDO-Real</a><a href="#syn">SIDO-Syn</a><a href="#explore">Explore 3D</a><a href="#bibtex">BibTeX</a>
+    </nav>
+  </header>
+
+  <aside class="rail" id="rail" aria-label="Page sections">
+    <div class="rail-bars" id="rail-bars"></div>
+    <div class="rail-card" id="rail-card"><span>Current section</span><strong id="rail-title">SIDO</strong><p id="rail-copy"></p></div>
+  </aside>
+
+  <main>
+    <!-- ======================= HERO (HABI-style background video) ======================= -->
+    <section class="hero" id="hero" data-section="SIDO" data-copy="Real and synthetic indoor scenes, object by object.">
+      <video class="hero-video" id="hero-video" muted loop playsinline preload="auto" poster="assets/video/hero_poster.jpg" aria-hidden="true">
+        <source src="assets/video/hero.webm" type="video/webm">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Hybrid indoor scene dataset · real&nbsp;+&nbsp;synthetic</p>
+        <h1 class="hero-title">SIDO</h1>
+        <p class="hero-deck">Large, densely furnished indoor scenes — captured on site and built by designers — where <em>every object is an independent instance</em>.</p>
+        <div class="authors" aria-label="Authors">
+          <span class="tbd">Authors and affiliations — to be announced</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-ghost is-soon" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Paper <small>soon</small></a>
+          <a class="btn btn-ghost is-soon" aria-disabled="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Dataset <small>soon</small></a>
+          <a class="btn btn-ghost is-soon" aria-disabled="true"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>Code <small>soon</small></a>
+          <a class="btn btn-solid" href="#watch"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Watch the video</a>
+        </div>
+      </div>
+      <div class="hero-chip" id="hero-chip" aria-live="polite"><i></i><span>SIDO-Syn · overview</span></div>
+      <button class="hero-pause" id="hero-pause" type="button" aria-label="Pause background video"><span></span></button>
+    </section>
+
+    <section class="stats" aria-label="SIDO at a glance">
+      <dl class="stats-grid">
+        <div class="real"><dt>Real scenes, captured on site</dt><dd data-count="130">130</dd></div>
+        <div class="real"><dt>m² of real indoor space</dt><dd data-count="15519">15,519</dd></div>
+        <div class="real"><dt>Object instances in real scenes</dt><dd data-count="8606">8,606</dd></div>
+        <div class="syn"><dt>Synthetic scenes</dt><dd data-count="200">200</dd></div>
+        <div class="syn"><dt>Independent synthetic objects</dt><dd data-count="36112">36,112</dd></div>
+        <div class="syn"><dt>Synthetic object categories</dt><dd data-count="750">750</dd></div>
+      </dl>
+    </section>
+
+    <!-- ======================= VIDEO ======================= -->
+    <section class="section section-dark" id="watch" data-section="Video" data-copy="Walk through, then watch the scene come apart.">
+      <div class="wrap">
+        <h2 class="caption-rule light">WATCH</h2>
+        <div class="player">
+          <video id="main-video" controls playsinline preload="metadata" poster="assets/video/video_poster.jpg">
+            <source src="assets/video/hero.webm" type="video/webm">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+          </video>
+        </div>
+        <ol class="chapters" id="chapters"></ol>
+        <p class="note light">Synthetic segments are Cycles renders of the released Blender scenes; the falling objects are an animation of the scene's own instances, not a physics simulation. The real segment renders the captured 3D Gaussian splats; the boxes are the object instances of that scene's Isaac Sim stage, drawn with occlusion against the splats.</p>
+      </div>
+    </section>
+
+    <!-- ======================= OVERVIEW ======================= -->
+    <section class="section section-paper" id="overview" data-section="Overview" data-copy="Two complementary subsets, one object-level format.">
+      <div class="wrap narrow">
+        <h2 class="caption-rule">OVERVIEW</h2>
+        <p class="tldr"><strong>TL;DR</strong> SIDO pairs 130 indoor spaces scanned on site with 200 large designer-built scenes. Both are released at the object level: each instance is geometrically verified and individually selectable.</p>
+        <div class="abstract">
+          <h3>Abstract</h3>
+          <p>Research in embodied and spatial intelligence requires 3D scenes that can not only be observed and rendered, but also be used to construct tasks and perform object-level interactions in simulation. Existing open resources largely fall into two categories. Real-world scanned scenes offer realistic appearance, but are typically released as monolithic geometry: objects are hard to separate from the background and from one another, and physical properties such as collision geometry and mass are usually absent, limiting their direct use for object-level manipulation. Artist-created synthetic scenes provide complete object structures, yet their appearance still differs from the real world, and their manually designed layouts differ from real environments in object density and in the scale of operable space.</p>
+          <p>To this end, we present SIDO, a dataset comprising two complementary sets of indoor scene assets. The SIDO-Real subset contains 130 indoor scenes captured in real environments, covering a total area of approximately 15,500&nbsp;m² across 25 fine-grained scene types. The SIDO-Syn subset contains 200 indoor scenes with object-level annotations for 36K object instances across 750 categories. Crucially, both subsets provide per-instance annotations in the form of independent objects: each object instance is geometrically verified and individually selectable. These assets are intended to serve as a foundation for constructing simulation tasks, collecting robot data, and supporting subsequent evaluation in simulators.</p>
+        </div>
+        <div class="gap-cards">
+          <article><span class="k">01</span><h4>Real scans</h4><p>Realistic appearance and layouts, but monolithic geometry without separable objects or physical properties.</p></article>
+          <article><span class="k">02</span><h4>Synthetic scenes</h4><p>Complete object structures, but appearance and simplified layouts differ from real, densely furnished spaces.</p></article>
+          <article><span class="k">03</span><h4>Integrated datasets</h4><p>Better scale and simulatability, but built by re-annotating earlier collections, so their scenes overlap with widely used data.</p></article>
+          <article class="hl"><span class="k">SIDO</span><h4>New, dense, large</h4><p>Newly created data with realistic layouts and large spatial scale, in two subsets with complementary strengths. Neither subset derives from existing datasets.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SIDO-REAL ======================= -->
+    <section class="section section-paper alt" id="real" data-section="SIDO-Real" data-copy="130 spaces scanned on site, with per-object instances.">
+      <div class="wrap">
+        <h2 class="caption-rule real">SIDO-REAL</h2>
+        <div class="lede-row">
+          <div>
+            <p class="eyebrow real">Captured in real environments</p>
+            <h3 class="lede">Real appearance, real clutter — <span>with every object accounted for.</span></h3>
+          </div>
+          <p class="lede-copy">Each scene is an independently captured, complete indoor space, released as a 3DGS reconstruction with its capture trajectory and a whole-scene triangle mesh. Each scene also has an Isaac&nbsp;Sim stage that combines the 3DGS with room-level collision geometry and per-object models placed at the positions of the captured objects.</p>
+        </div>
+        <ul class="facts">
+          <li><b>130</b> scenes</li><li><b>15,519</b> m² in total</li><li><b>9</b> types · <b>25</b> fine-grained</li><li>median <b>82</b> m² · max <b>832</b> m²</li>
+          <li><b>406,680</b> capture poses</li><li><b>8,606</b> object instances</li><li><b>8,464</b> with rigid body &amp; mass</li><li><b>148</b> categories (≥5 instances)</li>
+        </ul>
+
+        <div class="panel bev-panel" id="bev-panel">
+          <div class="panel-head">
+            <div>
+              <h4>Instances in a real scan</h4>
+              <p>Top-down cut-away of the 3DGS. Every rectangle is one object instance of the scene's simulation stage — hover to inspect, click a category to isolate it.</p>
+            </div>
+            <div class="seg" role="group" aria-label="Colour boxes by">
+              <button type="button" data-bev-color="inst" aria-pressed="true">Instance</button><button type="button" data-bev-color="cat" aria-pressed="false">Category</button><button type="button" data-bev-color="off" aria-pressed="false">Hide</button>
+            </div>
+          </div>
+          <div class="bev-body">
+            <div class="bev-list" id="bev-list" role="tablist" aria-label="Real scenes"></div>
+            <div class="bev-stage" id="bev-stage">
+              <div class="bev-canvas" id="bev-canvas"><img id="bev-img" alt=""><svg id="bev-svg"></svg></div>
+              <div class="tip" id="bev-tip" hidden></div>
+            </div>
+            <div class="bev-side">
+              <div class="bev-meta" id="bev-meta"></div>
+              <div class="bev-cats" id="bev-cats"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="split">
+          <figure class="panel chart-panel">
+            <figcaption><h4>Scene types</h4><p>Inner ring: 9 types · outer ring: 25 fine-grained types. Hover a slice; click to filter the gallery.</p></figcaption>
+            <div class="sunburst" id="real-sunburst"></div>
+          </figure>
+          <figure class="panel chart-panel">
+            <figcaption><h4>Floor area per scene</h4><p>Concentrated between 40 and 140&nbsp;m² (median 82&nbsp;m²), with a tail beyond 200&nbsp;m² up to 832&nbsp;m².</p></figcaption>
+            <div class="hist" id="real-hist"></div>
+          </figure>
+        </div>
+
+        <div class="gallery-head"><h4>Scene gallery <span id="real-filter-label"></span></h4><button type="button" class="link-btn" id="real-filter-clear" hidden>Show all</button></div>
+        <div class="gallery" id="real-gallery"></div>
+        <p class="note">Gallery tiles are cut-away renders of the released 3DGS; hover a tile for the top-down view. Scene identifiers are anonymised.</p>
+      </div>
+    </section>
+
+    <!-- ======================= SIDO-SYN ======================= -->
+    <section class="section section-dark" id="syn" data-section="SIDO-Syn" data-copy="200 designer-built scenes; every object is a separate Blender object.">
+      <div class="wrap">
+        <h2 class="caption-rule light syn">SIDO-SYN</h2>
+        <div class="lede-row">
+          <div>
+            <p class="eyebrow syn">Built in Blender</p>
+            <h3 class="lede light">Thousands of square metres — <span>assembled from independent objects.</span></h3>
+          </div>
+          <p class="lede-copy light">SIDO-Syn scenes belong to six application-oriented categories, from homes and hotels to restaurants, retail, warehouses and industrial plants. Each scene is released as an editable Blender project in which every object is a separate Blender object with a semantic label and 3D geometric annotations.</p>
+        </div>
+        <ul class="facts light">
+          <li><b>200</b> scenes</li><li><b>6</b> categories</li><li><b>2,042</b> regions · <b>18</b> region types</li><li>median <b>446</b> m² · max <b>3,958</b> m²</li>
+          <li><b>134,347</b> m² in total</li><li><b>36,112</b> placed objects</li><li><b>750</b> object categories</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================= EXPLORE (World-Anything-style viewer) ======================= -->
+    <section class="section section-dark tight" id="explore" data-section="Explore 3D" data-copy="Recolour, drop and pull apart a synthetic scene in your browser.">
+      <div class="wrap wide">
+        <div class="viewer" id="viewer">
+          <aside class="v-side" id="v-side" aria-label="Scenes"><h5>SIDO-Syn scenes</h5></aside>
+          <div class="v-main" id="v-main">
+            <canvas id="v-canvas" tabindex="0" aria-label="Interactive 3D scene"></canvas>
+            <div class="v-float v-info" id="v-info"></div>
+            <div class="v-float v-tools" id="v-tools">
+              <h6>Colour</h6>
+              <div class="seg dark" id="v-color">
+                <button type="button" data-c="app" aria-pressed="true">Appearance</button><button type="button" data-c="inst" aria-pressed="false">Instances</button><button type="button" data-c="cat" aria-pressed="false">Category</button>
+              </div>
+              <h6>Object level</h6>
+              <button type="button" class="vbtn primary" id="v-drop"><svg viewBox="0 0 24 24"><path d="M12 3v14M6 11l6 6 6-6M5 21h14"/></svg>Drop objects in</button>
+              <label class="vslider">Pull apart <input type="range" id="v-explode" min="0" max="1" step="0.01" value="0"></label>
+              <label class="vchk"><input type="checkbox" id="v-arch" checked> Walls &amp; floor (cut at 1.5&nbsp;m)</label>
+              <label class="vchk"><input type="checkbox" id="v-rot"> Auto-rotate</label>
+              <div class="vrow"><button type="button" class="vbtn" id="v-top">Top view</button><button type="button" class="vbtn" id="v-reset">Reset</button></div>
+            </div>
+            <div class="v-float v-legend" id="v-legend" hidden></div>
+            <div class="v-float v-sel" id="v-sel" hidden></div>
+            <div class="tip dark" id="v-tip" hidden></div>
+            <div class="v-loading" id="v-loading" hidden><span></span><b id="v-load-text">Loading scene…</b></div>
+            <div class="v-hint">Drag to orbit · scroll to zoom · right-drag to pan · click an object</div>
+          </div>
+        </div>
+        <p class="note light">Meshes are simplified for the web (about 0.3&nbsp;M triangles per scene; ceilings removed and walls, doors and windows cut at 1.5&nbsp;m; procedural materials reduced to flat colours). The released Blender projects keep full geometry and materials.</p>
+
+        <div class="split dark">
+          <figure class="panel chart-panel dark">
+            <figcaption><h4>Region types</h4><p>Inner ring: 18 region types over 2,042 regions · outer ring: the scene category each region belongs to.</p></figcaption>
+            <div class="sunburst" id="syn-sunburst"></div>
+          </figure>
+          <figure class="panel chart-panel dark">
+            <figcaption><h4>Floor area per scene</h4><p>Median 446&nbsp;m²; the largest scenes exceed 3,000&nbsp;m², providing complete spaces for cross-region mobility and manipulation.</p></figcaption>
+            <div class="hist" id="syn-hist"></div>
+          </figure>
+        </div>
+        <div class="gallery-head"><h4 class="light">Scene gallery</h4></div>
+        <div class="gallery dark" id="syn-gallery"></div>
+      </div>
+    </section>
+
+    <!-- ======================= BIBTEX ======================= -->
+    <section class="section section-paper" id="bibtex" data-section="BibTeX" data-copy="Citation will be added with the paper.">
+      <div class="wrap narrow">
+        <h2 class="caption-rule">BIBTEX</h2>
+        <div class="bib"><button type="button" class="copy" id="bib-copy">Copy</button><pre id="bib-text">@misc{sido2026,
+  title  = {SIDO [full title TBD]},
+  author = {[TBD]},
+  year   = {2026},
+  note   = {Citation will be updated when the paper is public}
+}</pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>SIDO project page. Page layout inspired by the EASG and HABI-12K project pages. 3D viewer built with three.js (MIT).</p>
+  </footer>
+
+  <script src="assets/data/video.js"></script>
+  <script src="assets/data/stats.js"></script>
+  <script src="assets/data/real.js"></script>
+  <script src="assets/data/syn.js"></script>
+  <script src="assets/js/sido.js"></script>
+  <script type="module" src="assets/js/viewer.js"></script>
+</body>
+</html>
