@@ -81,8 +81,8 @@
     <!-- ======================= HERO (HABI-style background video) ======================= -->
     <section class="hero" id="hero" data-section="SIDO" data-copy="Real and synthetic indoor scenes, object by object.">
       <video class="hero-video" id="hero-video" muted loop playsinline preload="auto" poster="assets/video/hero_poster.jpg" aria-hidden="true">
-        <source src="assets/video/hero.webm" type="video/webm">
-        <source src="assets/video/hero.mp4" type="video/mp4">
+        <source src="assets/video/hero_720.webm" type="video/webm">
+        <source src="assets/video/hero_720.mp4" type="video/mp4">
       </video>
       <div class="hero-wash" aria-hidden="true"></div>
       <div class="hero-content">
@@ -120,12 +120,12 @@
         <h2 class="caption-rule light">WATCH</h2>
         <div class="player">
           <video id="main-video" controls playsinline preload="metadata" poster="assets/video/video_poster.jpg">
-            <source src="assets/video/hero.webm" type="video/webm">
-        <source src="assets/video/hero.mp4" type="video/mp4">
+            <source src="assets/video/hero_1080.mp4" type="video/mp4">
+            <source src="assets/video/hero_720.webm" type="video/webm">
           </video>
         </div>
         <ol class="chapters" id="chapters"></ol>
-        <p class="note light">Synthetic segments are Cycles renders of the released Blender scenes; the falling objects are an animation of the scene's own instances, not a physics simulation. The real segment renders the captured 3D Gaussian splats; the boxes are the object instances of that scene's Isaac Sim stage, drawn with occlusion against the splats.</p>
+        <p class="note light">Real segments render the captured 3D Gaussian splats along a slow camera path. The colours mark object instances: every splat inside an object of that scene’s Isaac Sim stage takes the object’s colour, so the overlay follows the scanned geometry. Synthetic segments are Cycles renders of the released Blender scenes; the falling objects are an animation of each scene’s own instances, not a physics simulation.</p>
       </div>
     </section>
 

@@ -9,14 +9,9 @@
   const NS = 'http://www.w3.org/2000/svg';
   const svgEl = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 
-  /* ---------------- video timeline (seconds in hero.mp4; written by _build/video/assemble.py) ---------------- */
+  /* ---------------- video timeline (seconds; written to assets/data/video.js by _build/video/assemble2.py) ---------------- */
   const CHAPTERS = [
-    { t: 0.0, end: 6.0, kind: 'syn', title: 'A whole syn scene', d: 'Cut-away overview of a 2,000 m² industrial plant.' },
-    { t: 6.0, end: 15.0, kind: 'real', title: 'Walk through a real scan', d: '3DGS of a captured meeting room.' },
-    { t: 15.0, end: 17.0, kind: 'real', title: 'Real · instances drop in', d: 'Each box is one object of its Isaac Sim stage.' },
-    { t: 19.0, end: 26.5, kind: 'syn', title: 'Walk through a syn scene', d: 'A furnished restaurant, rendered in Cycles.' },
-    { t: 26.5, end: 31.5, kind: 'syn', title: 'Syn · objects fall in', d: 'Chairs, tables and tableware, one instance at a time.' },
-    { t: 31.5, end: 34.0, kind: 'syn', title: 'Every object, separable', d: 'All instances in the hall, revealed at once.' },
+    { t: 0.0, end: 6.0, kind: 'syn', title: 'A whole syn scene', d: 'Cut-away orbit of a large warehouse.' },
   ];
   if (window.SIDO_VIDEO && Array.isArray(window.SIDO_VIDEO.chapters)) CHAPTERS.splice(0, CHAPTERS.length, ...window.SIDO_VIDEO.chapters);
 
@@ -180,7 +175,8 @@
       const c = label(v.currentTime);
       if (!c) return;
       chip.classList.toggle('real', c.kind === 'real');
-      chip.querySelector('span').textContent = (c.kind === 'real' ? 'SIDO-Real · ' : 'SIDO-Syn · ') + c.title.replace(/^(Real|Syn) · /, '');
+      const pre = c.kind === 'real' ? 'SIDO-Real · ' : c.kind === 'syn' ? 'SIDO-Syn · ' : 'SIDO · ';
+      chip.querySelector('span').textContent = pre + c.title.replace(/^(Real|Syn) · /, '');
     });
     btn.addEventListener('click', () => {
       if (v.paused) { v.play(); btn.classList.remove('paused'); btn.setAttribute('aria-label', 'Pause background video'); }
@@ -197,7 +193,7 @@
     const items = CHAPTERS.map((c) => {
       const li = document.createElement('li');
       const m = Math.floor(c.t / 60); const s = Math.floor(c.t % 60);
-      li.innerHTML = `<button type="button"><span class="t">${m}:${String(s).padStart(2, '0')}<span class="tag ${c.kind}">${c.kind === 'real' ? 'REAL' : 'SYN'}</span></span><span class="d">${esc(c.title)}</span><span class="bar"><i></i></span></button>`;
+      li.innerHTML = `<button type="button"><span class="t">${m}:${String(s).padStart(2, '0')}<span class="tag ${c.kind}">${c.kind === 'real' ? 'REAL' : c.kind === 'syn' ? 'SYN' : 'ALL'}</span></span><span class="d">${esc(c.title)}</span><span class="bar"><i></i></span></button>`;
       li.querySelector('button').addEventListener('click', () => { v.currentTime = c.t + 0.01; v.play().catch(() => {}); });
       ol.appendChild(li);
       return li;

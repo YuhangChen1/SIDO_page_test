@@ -163,6 +163,7 @@ svg { display: block; }
 .chapters .tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 4px; font: 500 10px/1.6 var(--mono); }
 .chapters .tag.real { background: rgba(242, 166, 90, .18); color: var(--real); }
 .chapters .tag.syn { background: rgba(165, 139, 255, .18); color: var(--syn); }
+.chapters .tag.both { background: rgba(255, 255, 255, .12); color: #fff; }
 .chapters .d { display: block; margin-top: 4px; font-size: .9rem; line-height: 1.3; }
 .chapters .bar { display: block; height: 2px; margin-top: 9px; background: rgba(201, 184, 255, .15); border-radius: 2px; overflow: hidden; }
 .chapters .bar i { display: block; height: 100%; width: 0; background: var(--lilac); }
