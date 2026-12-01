@@ -125,7 +125,7 @@
           </video>
         </div>
         <ol class="chapters" id="chapters"></ol>
-        <p class="note light">Real segments render the captured 3D Gaussian splats along a slow camera path. The colours mark object instances: every splat inside an object of that scene’s Isaac Sim stage takes the object’s colour, so the overlay follows the scanned geometry. Synthetic segments are Cycles renders of the released Blender scenes; the falling objects are an animation of each scene’s own instances, not a physics simulation.</p>
+        <p class="note light">Real segments are slow walk-throughs rendered from the captured 3D Gaussian splats. Synthetic segments are Cycles renders of the released Blender scenes; there the colours mark object instances, and the falling objects are an animation of each scene’s own instances, not a physics simulation.</p>
       </div>
     </section>
 
@@ -167,22 +167,17 @@
         <div class="panel bev-panel" id="bev-panel">
           <div class="panel-head">
             <div>
-              <h4>Instances in a real scan</h4>
-              <p>Top-down cut-away of the 3DGS. Every rectangle is one object instance of the scene's simulation stage — hover to inspect, click a category to isolate it.</p>
-            </div>
-            <div class="seg" role="group" aria-label="Colour boxes by">
-              <button type="button" data-bev-color="inst" aria-pressed="true">Instance</button><button type="button" data-bev-color="cat" aria-pressed="false">Category</button><button type="button" data-bev-color="off" aria-pressed="false">Hide</button>
+              <h4>Real scans from above</h4>
+              <p>Top-down cut-away of the released 3DGS, ceiling removed. Pick a scene on the left.</p>
             </div>
           </div>
           <div class="bev-body">
             <div class="bev-list" id="bev-list" role="tablist" aria-label="Real scenes"></div>
             <div class="bev-stage" id="bev-stage">
-              <div class="bev-canvas" id="bev-canvas"><img id="bev-img" alt=""><svg id="bev-svg"></svg></div>
-              <div class="tip" id="bev-tip" hidden></div>
+              <div class="bev-canvas" id="bev-canvas"><img id="bev-img" alt=""></div>
             </div>
             <div class="bev-side">
               <div class="bev-meta" id="bev-meta"></div>
-              <div class="bev-cats" id="bev-cats"></div>
             </div>
           </div>
         </div>

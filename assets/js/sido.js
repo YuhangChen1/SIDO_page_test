@@ -1,4 +1,4 @@
-/* SIDO project page: intro, navigation rail, hero video, chapters, charts, real-scene BEV explorer, galleries. */
+/* SIDO project page: intro, navigation rail, hero video, chapters, charts, real-scene top-down viewer, galleries. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -374,78 +374,23 @@
     $('#real-filter-clear').addEventListener('click', () => { $$('#real-gallery .tile').forEach((t) => t.classList.remove('out')); $('#real-filter-label').textContent = ''; $('#real-filter-clear').hidden = true; });
   }
 
-  /* ---------------- real BEV explorer ---------------- */
-  const instCol = (k) => `hsl(${((k * 0.618) % 1) * 360}, 72%, 62%)`;
-  const CAT_PAL = ['#f2a65a', '#8d6cf5', '#3fb8a5', '#e06aa4', '#5f9cf0', '#d8b04a', '#ef7a5f', '#78b85a', '#62c3d6', '#c9a26a'];
+  /* ---------------- real top-down viewer (images only) ---------------- */
   function initBev() {
     const R = window.SIDO_REAL;
     if (!R || !R.bev.length) return;
-    const list = $('#bev-list'); const img = $('#bev-img'); const svg = $('#bev-svg'); const canvas = $('#bev-canvas');
-    const meta = $('#bev-meta'); const cats = $('#bev-cats'); const tip = $('#bev-tip'); const stage = $('#bev-stage');
-    let mode = 'inst'; let cur = null; let catSel = null; let catColor = {};
-    const render = () => {
-      const b = cur;
-      svg.setAttribute('viewBox', `0 0 ${b.w} ${b.h}`);
-      svg.innerHTML = '';
-      b.objects.forEach((o, k) => {
-        const col = mode === 'cat' ? (catColor[o.c] || '#bbbbbb') : instCol(k + 1);
-        const r = svgEl('rect', { x: o.r[0], y: o.r[1], width: Math.max(2, o.r[2]), height: Math.max(2, o.r[3]), fill: col, stroke: col, rx: 1.5 });
-        r.dataset.c = o.c; r.dataset.k = k;
-        if (catSel && o.c === catSel) r.classList.add('hot');
-        svg.appendChild(r);
-      });
-      canvas.classList.toggle('dim', !!catSel);
-      canvas.classList.toggle('off', mode === 'off');
-    };
+    const list = $('#bev-list'); const img = $('#bev-img'); const meta = $('#bev-meta');
     const load = (b) => {
-      cur = b; catSel = null;
       $$('button', list).forEach((x) => x.setAttribute('aria-selected', String(x.dataset.k === b.key)));
       img.src = `assets/img/bev/${b.key}.webp`;
       img.alt = `Top-down cut-away of real scene ${b.key} (${b.l3})`;
-      const counts = {};
-      b.objects.forEach((o) => { counts[o.c] = (counts[o.c] || 0) + 1; });
-      const top = Object.entries(counts).sort((x, y) => y[1] - x[1]);
-      catColor = {};
-      top.forEach(([c], i) => { catColor[c] = i < CAT_PAL.length ? CAT_PAL[i] : '#b9b2cc'; });
-      meta.innerHTML = `<h5>${esc(b.l3)}</h5><dl><dt>scene</dt><dd>${b.key}</dd><dt>type</dt><dd>${esc(b.l2)}</dd><dt>floor area</dt><dd>${fmt(b.area)} m²</dd><dt>object instances</dt><dd>${fmt(b.objects.length)}</dd><dt>categories</dt><dd>${top.length}</dd></dl>`;
-      cats.innerHTML = top.slice(0, 14).map(([c, n]) => `<button type="button" data-c="${esc(c)}" aria-pressed="false"><i style="background:${catColor[c]}"></i>${esc(c)} <small>${n}</small></button>`).join('');
-      $$('button', cats).forEach((btn) => btn.addEventListener('click', () => {
-        catSel = catSel === btn.dataset.c ? null : btn.dataset.c;
-        $$('button', cats).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.c === catSel)));
-        render();
-      }));
-      render();
+      meta.innerHTML = `<h5>${esc(b.l3)}</h5><dl><dt>scene</dt><dd>${b.key}</dd><dt>type</dt><dd>${esc(b.l2)}</dd><dt>floor area</dt><dd>${fmt(b.area)} m²</dd><dt>object instances</dt><dd>${fmt(b.n)}</dd></dl>`;
     };
     R.bev.forEach((b) => {
       const btn = document.createElement('button');
       btn.type = 'button'; btn.setAttribute('role', 'tab'); btn.dataset.k = b.key;
-      btn.innerHTML = `<b>${esc(b.l3)}</b><span>${b.key} · ${fmt(b.area)} m² · ${b.objects.length} obj.</span>`;
+      btn.innerHTML = `<b>${esc(b.l3)}</b><span>${b.key} · ${fmt(b.area)} m²</span>`;
       btn.addEventListener('click', () => load(b));
       list.appendChild(btn);
-    });
-    $$('[data-bev-color]').forEach((btn) => btn.addEventListener('click', () => {
-      mode = btn.dataset.bevColor;
-      $$('[data-bev-color]').forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
-      render();
-    }));
-    svg.addEventListener('mousemove', (e) => {
-      const r = e.target.closest('rect');
-      if (!r) { tip.hidden = true; return; }
-      const o = cur.objects[+r.dataset.k];
-      tip.innerHTML = `<b>${esc(o.c)}</b><small>instance #${+r.dataset.k + 1} · ${o.s.map((v) => v.toFixed(2)).join(' × ')} m</small>`;
-      const sr = stage.getBoundingClientRect();
-      tip.hidden = false;
-      tip.style.left = Math.min(sr.width - tip.offsetWidth - 6, e.clientX - sr.left + 14) + 'px';
-      tip.style.top = Math.max(6, e.clientY - sr.top - 44) + 'px';
-    });
-    svg.addEventListener('mouseleave', () => { tip.hidden = true; });
-    svg.addEventListener('click', (e) => {
-      const r = e.target.closest('rect');
-      if (!r) return;
-      const c = r.dataset.c;
-      catSel = catSel === c ? null : c;
-      $$('button', cats).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.c === catSel)));
-      render();
     });
     load(R.bev[0]);
   }

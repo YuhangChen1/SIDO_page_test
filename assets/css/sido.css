@@ -221,23 +221,12 @@ svg { display: block; }
 .bev-list button[aria-selected="true"] span { color: var(--lilac); }
 .bev-stage { position: relative; display: grid; place-items: center; min-height: 380px; border-radius: 12px; background: radial-gradient(circle at 50% 40%, #241640, #120b24); overflow: hidden; }
 .bev-canvas { position: relative; width: 100%; }
-.bev-canvas img, .bev-canvas svg { width: 100%; height: auto; }
-.bev-canvas svg { position: absolute; inset: 0; height: 100%; }
-.bev-canvas rect { fill-opacity: .16; stroke-width: 1.6; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity .15s, opacity .2s; }
-.bev-canvas rect:hover, .bev-canvas rect.hot { fill-opacity: .5; stroke-width: 2.6; }
-.bev-canvas.dim rect:not(.hot) { opacity: .12; }
-.bev-canvas.off rect { opacity: 0; }
+.bev-canvas img { display: block; width: 100%; height: auto; }
 .bev-meta { padding: 12px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); font-size: .88rem; }
 .bev-meta h5 { margin: 0 0 6px; font: 600 1rem/1.2 var(--sans); }
 .bev-meta dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; color: var(--ink-2); }
 .bev-meta dt { color: var(--muted); font: 11.5px/1.6 var(--mono); }
 .bev-meta dd { margin: 0; font-variant-numeric: tabular-nums; }
-.bev-cats { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px; }
-.bev-cats button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 500 12px var(--sans); cursor: pointer; }
-.bev-cats button i { width: 9px; height: 9px; border-radius: 3px; }
-.bev-cats button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-.bev-cats small { color: var(--muted); font: 11px var(--mono); }
-.bev-cats button[aria-pressed="true"] small { color: var(--lilac); }
 .tip { position: absolute; z-index: 10; pointer-events: none; padding: 8px 11px; border-radius: 9px; background: rgba(18, 11, 36, .94); color: #fff; font-size: .82rem; line-height: 1.4; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); white-space: nowrap; }
 .tip b { font-weight: 600; }
 .tip small { display: block; color: var(--lilac); font: 11px var(--mono); }
