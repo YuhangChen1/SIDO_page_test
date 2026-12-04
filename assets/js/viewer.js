@@ -18,7 +18,14 @@ const CUT = 1.5; // walls, doors and windows are cut away this far above the flo
 
 const S = window.SIDO_SYN;
 const host = $('#v-main');
-if (S && host) init();
+if (S && host) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    init();
+  }, { rootMargin: '240px' });
+  observer.observe(host);
+}
 
 function init() {
   const canvas = $('#v-canvas');
@@ -43,7 +50,7 @@ function init() {
   controls.maxPolarAngle = Math.PI * 0.495;
   controls.autoRotateSpeed = 0.6;
 
-  const draco = new DRACOLoader();
+  const draco = new DRACOLoader(new THREE.LoadingManager().setURLModifier(window.sidoAsset));
   draco.setDecoderPath('lib/three/examples/jsm/libs/draco/gltf/');
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
@@ -72,7 +79,7 @@ function init() {
   S.viewer.forEach((v) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'v-card'; b.dataset.id = v.id;
-    const th = v.thumb ? `style="background-image:url('${v.thumb}')"` : '';
+    const th = v.thumb ? `style="background-image:url('${window.sidoAsset(v.thumb)}')"` : '';
     b.innerHTML = `<span class="th" ${th}></span><span><b>${esc(v.cat)}</b><span>${v.id} · ${fmt(v.area)} m²</span><span>${fmt(v.n)} objects · ${v.mb} MB</span></span>`;
     b.addEventListener('click', () => load(v));
     ui.side.appendChild(b);
@@ -87,7 +94,7 @@ function init() {
     let gltf = cache.get(v.id);
     if (!gltf) {
       try {
-        gltf = await loader.loadAsync(v.file, (e) => { if (e.total) ui.loadText.textContent = `Loading ${v.id} · ${Math.round((e.loaded / e.total) * 100)}%`; });
+        gltf = await loader.loadAsync(window.sidoAsset(v.file), (e) => { if (e.total) ui.loadText.textContent = `Loading ${v.id} · ${Math.round((e.loaded / e.total) * 100)}%`; });
       } catch (err) {
         ui.loadText.textContent = 'Could not load this scene (serve the page over http, not file://).';
         return;

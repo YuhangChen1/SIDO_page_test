@@ -1,0 +1,10 @@
+/dist/
+/node_modules/
+
+/cdn-upload/
+/assets/img/
+/assets/models/
+/assets/video/
+/assets/watch/
+/lib/physx/*.wasm
+/lib/three/examples/jsm/libs/draco/gltf/*.wasm

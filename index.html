@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/sido.css">
+  <link rel="stylesheet" href="assets/css/watch.css">
+  <script>window.sidoAsset = (path) => window.SIDO_ASSETS?.[path] ?? path;</script>
   <script type="importmap">
   { "imports": { "three": "./lib/three/build/three.module.min.js", "three/addons/": "./lib/three/examples/jsm/" } }
   </script>
@@ -115,18 +117,47 @@
     </section>
 
     <!-- ======================= VIDEO ======================= -->
-    <section class="section section-dark" id="watch" data-section="Video" data-copy="Walk through, then watch the scene come apart.">
-      <div class="wrap">
-        <h2 class="caption-rule light">WATCH</h2>
-        <div class="player">
-          <video id="main-video" controls playsinline preload="metadata" poster="assets/video/video_poster.jpg">
-            <source src="assets/video/hero_1080.mp4" type="video/mp4">
-            <source src="assets/video/hero_720.webm" type="video/webm">
-          </video>
+    <section class="section-dark" id="watch" data-section="Watch" data-copy="Explore a captured room and watch robots work in generated interiors.">
+      <div id="watch-story" class="watch-story">
+        <div class="watch-stage" id="room-stage" data-step="1">
+          <div id="room-viewport" class="room-viewport">
+            <canvas id="room-canvas" tabindex="0" aria-label="Hesai 109 conference hall. Drag or use arrow keys to look around."></canvas>
+            <div class="room-shade"></div>
+            <svg id="room-links" aria-hidden="true"><g id="room-scan-route"></g><g id="room-go2-route"></g></svg>
+            <nav id="room-hotspots" aria-label="Explore tasks in the 3D room" hidden></nav>
+            <button type="button" id="room-bottle-tip" hidden>Tap to tip · Hold to grab</button>
+            <nav id="room-route-controls" aria-label="Routes in the room">
+              <button type="button" data-route="go2" aria-pressed="true">Go2 route</button>
+              <button type="button" data-route="scan" aria-pressed="false" disabled>Scan trajectory</button>
+              <div id="room-scan-controls" hidden>
+                <label for="room-scan-position">Scan position</label>
+                <input id="room-scan-position" type="range" min="0" value="0">
+                <button type="button" id="room-scan-view" disabled>View in 3DGS</button>
+              </div>
+            </nav>
+            <div class="watch-load" id="room-load" role="status">Loading the room…</div>
+          </div>
+          <nav id="room-switch" aria-label="Switch room task">
+            <button type="button" data-task="3" aria-pressed="false"><img src="assets/watch/go2-109.webp" alt="">Go2</button>
+            <button type="button" data-task="2" aria-pressed="false"><img src="assets/watch/preview-physx-109.webp" alt="">Physics</button>
+            <button type="button" data-task="0" aria-pressed="false"><img src="assets/watch/gs-109.webp" alt="">Capture</button>
+            <button type="button" data-task="1" aria-pressed="false"><img src="assets/watch/relight-109.webp" alt="">Lighting</button>
+          </nav>
+          <header class="watch-bar"><h2>WATCH</h2><a id="watch-film-open" href="assets/watch/film-v2.mp4">▶ &nbsp;Watch full film</a></header>
+          <div class="room-heading"><p class="watch-kicker">SIDO-Real &nbsp;/&nbsp; Hesai #109</p><h3 id="room-title">Conference hall</h3></div>
+          <nav id="room-tasks" aria-label="Room experiments" inert></nav>
+          <div id="room-detail" hidden><p id="room-description"></p><div id="room-actions"></div></div>
+          <p id="room-move" hidden><kbd>W A S D</kbd> Move · Drag to look</p>
+          <footer class="room-foot"><button id="room-back" type="button" hidden>Room overview</button><button id="room-next" type="button">Explore Go2 ↓</button><button id="room-preview-play" type="button">Pause previews</button><button id="room-reset" type="button">Reset view</button></footer>
         </div>
-        <ol class="chapters" id="chapters"></ol>
-        <p class="note light">Real segments are slow walk-throughs rendered from the captured 3D Gaussian splats. Synthetic segments are Cycles renders of the released Blender scenes; there the colours mark object instances, and the falling objects are an animation of each scene’s own instances, not a physics simulation.</p>
       </div>
+      <div id="watch-gallery" class="watch-gallery">
+        <header class="reel-heading"><p class="watch-kicker">SIDO-Real + SIDO-Syn &nbsp;/&nbsp; Robot workspaces</p><h3>Robots at work.</h3></header>
+        <div id="work-track" class="work-track" aria-label="Interactive workspaces"></div>
+        <div class="work-navigation"><div id="work-dots" role="group" aria-label="Choose workspace"></div><button id="work-play" type="button">Pause tour</button></div>
+      </div>
+      <dialog id="watch-film" aria-labelledby="watch-film-title"><div class="watch-bar"><h3 id="watch-film-title">The full film</h3><button type="button" id="watch-close">Close</button></div><video controls playsinline preload="none" id="watch-master"></video><nav id="watch-acts" aria-label="Film chapters"></nav></dialog>
+      <dialog id="task-recording" aria-labelledby="recording-title"><div class="watch-bar"><h3 id="recording-title">Recording</h3><button type="button" id="record-close">Close</button></div><div id="capture-wipe" hidden><img loading="lazy" src="assets/watch/isaac-109.webp" alt="Reconstructed room"><img loading="lazy" src="assets/watch/gs-109.webp" alt="3DGS capture"><input aria-label="Reveal 3DGS capture" type="range" min="0" max="100" value="50"></div><video id="record-video" playsinline controls preload="none"></video><div id="record-runs"></div></dialog>
     </section>
 
     <!-- ======================= OVERVIEW ======================= -->
@@ -285,5 +316,6 @@
   <script src="assets/data/syn.js"></script>
   <script src="assets/js/sido.js"></script>
   <script type="module" src="assets/js/viewer.js"></script>
+  <script type="module" src="assets/js/watch.js"></script>
 </body>
 </html>

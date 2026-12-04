@@ -156,7 +156,7 @@
       let under = null;
       for (const s of $$('main > section')) { const r = s.getBoundingClientRect(); if (r.top <= 58 && r.bottom > 58) { under = s; break; } }
       header.classList.toggle('light', !!under && under.classList.contains('section-paper'));
-      navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+      navLinks.forEach((a) => a.classList.toggle('on', a.hash === '#' + cur.id));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -184,29 +184,6 @@
     });
     // pause when scrolled away
     new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) v.pause(); else if (!btn.classList.contains('paused') && !document.body.classList.contains('intro-lock')) v.play().catch(() => {}); }), { threshold: 0.05 }).observe(v);
-  }
-
-  function initChapters() {
-    const v = $('#main-video');
-    const ol = $('#chapters');
-    if (!v || !ol) return;
-    const items = CHAPTERS.map((c) => {
-      const li = document.createElement('li');
-      const m = Math.floor(c.t / 60); const s = Math.floor(c.t % 60);
-      li.innerHTML = `<button type="button"><span class="t">${m}:${String(s).padStart(2, '0')}<span class="tag ${c.kind}">${c.kind === 'real' ? 'REAL' : c.kind === 'syn' ? 'SYN' : 'ALL'}</span></span><span class="d">${esc(c.title)}</span><span class="bar"><i></i></span></button>`;
-      li.querySelector('button').addEventListener('click', () => { v.currentTime = c.t + 0.01; v.play().catch(() => {}); });
-      ol.appendChild(li);
-      return li;
-    });
-    v.addEventListener('timeupdate', () => {
-      const t = v.currentTime;
-      CHAPTERS.forEach((c, i) => {
-        const on = t >= c.t && t < c.end;
-        const b = items[i].querySelector('button');
-        b.classList.toggle('on', on);
-        b.querySelector('.bar i').style.width = (t >= c.end ? 100 : on ? ((t - c.t) / (c.end - c.t)) * 100 : 0) + '%';
-      });
-    });
   }
 
   /* ---------------- stats count-up ---------------- */
@@ -336,7 +313,7 @@
   function tile(img, alt, title, meta) {
     const d = document.createElement('figure');
     d.className = 'tile'; d.style.margin = '0';
-    d.innerHTML = `<img class="main" loading="lazy" src="${img}" alt="${esc(title)} — cut-away view"><img class="alt" loading="lazy" src="${alt}" alt="${esc(title)} — top-down view"><figcaption class="cap"><b>${esc(title)}</b><span>${esc(meta)}</span></figcaption>`;
+    d.innerHTML = `<img class="main" loading="lazy" src="${window.sidoAsset(img)}" alt="${esc(title)} — cut-away view"><img class="alt" loading="lazy" src="${window.sidoAsset(alt)}" alt="${esc(title)} — top-down view"><figcaption class="cap"><b>${esc(title)}</b><span>${esc(meta)}</span></figcaption>`;
     return d;
   }
   function initGalleries() {
@@ -381,7 +358,7 @@
     const list = $('#bev-list'); const img = $('#bev-img'); const meta = $('#bev-meta');
     const load = (b) => {
       $$('button', list).forEach((x) => x.setAttribute('aria-selected', String(x.dataset.k === b.key)));
-      img.src = `assets/img/bev/${b.key}.webp`;
+      img.src = window.sidoAsset(`assets/img/bev/${b.key}.webp`);
       img.alt = `Top-down cut-away of real scene ${b.key} (${b.l3})`;
       meta.innerHTML = `<h5>${esc(b.l3)}</h5><dl><dt>scene</dt><dd>${b.key}</dd><dt>type</dt><dd>${esc(b.l2)}</dd><dt>floor area</dt><dd>${fmt(b.area)} m²</dd><dt>object instances</dt><dd>${fmt(b.n)}</dd></dl>`;
     };
@@ -409,7 +386,6 @@
     initIntro();
     initNav();
     initHero();
-    initChapters();
     initCounters();
     initCharts();
     initGalleries();

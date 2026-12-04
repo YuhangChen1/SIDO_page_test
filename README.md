@@ -1,11 +1,15 @@
 # SIDO project page (preview)
 
-Static project page for SIDO. No build step: `index.html` + `assets/` + vendored three.js r160 (MIT) in `lib/`.
-
-Local preview (needs an HTTP server; the 3D viewer cannot load models from `file://`):
+Build and preview the production page locally with Node.js 20 and npm.
 
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+npm ci --include=dev
+npm run build
+python3 -m http.server 8000 --directory dist
 ```
+
+Open `http://localhost:8000`. Jenkins deploys the contents of `dist/`. The media and WASM URLs in `assets/data/cdn.json` resolve under `https://static.cdn.inspatio.cn/sido-page/`.
+
+For media updates, run `node scripts/prepare-cdn.mjs` from the source asset workspace. Upload the generated objects in `cdn-upload/` to `oss://inspatio-resource/sido-page/` and verify them before publishing the updated manifest. Content hashes let existing objects keep their URLs.
 
 Paper title, authors, links and BibTeX are placeholders (TBD).
