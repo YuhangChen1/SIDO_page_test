@@ -6,7 +6,9 @@ const pdfjsAsset = (path) => new URL(path, pdfjsRoot).href;
 GlobalWorkerOptions.workerSrc = pdfjsAsset('legacy/build/pdf.worker.min.mjs');
 
 const status = document.getElementById('paper-status');
-const toolbar = document.getElementById('paper-toolbar');
+const navigation = document.getElementById('paper-navigation');
+const zoom = document.getElementById('paper-zoom');
+const preview = document.getElementById('paper-preview');
 const viewport = document.getElementById('paper-viewport');
 const download = document.getElementById('paper-download');
 const pageNumber = document.getElementById('paper-page-number');
@@ -15,13 +17,22 @@ const previous = document.getElementById('paper-prev');
 const next = document.getElementById('paper-next');
 
 async function loadPaper() {
-  const pdf = await getDocument({
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = pdfjsAsset('legacy/web/pdf_viewer.css');
+  const stylesheetReady = new Promise((resolve, reject) => {
+    stylesheet.addEventListener('load', resolve, { once: true });
+    stylesheet.addEventListener('error', () => reject(new Error('PDF viewer styles could not be loaded.')), { once: true });
+  });
+  document.head.append(stylesheet);
+  const loadingTask = getDocument({
     url: download.href,
     cMapUrl: pdfjsAsset('cmaps/'),
     standardFontDataUrl: pdfjsAsset('standard_fonts/'),
     iccUrl: pdfjsAsset('iccs/'),
     wasmUrl: pdfjsAsset('wasm/'),
-  }).promise;
+  });
+  const [pdf] = await Promise.all([loadingTask.promise, stylesheetReady]);
 
   const eventBus = new EventBus();
   const linkService = new PDFLinkService({ eventBus, externalLinkTarget: LinkTarget.BLANK });
@@ -42,9 +53,7 @@ async function loadPaper() {
 
   const fitWidth = () => { viewer.currentScaleValue = 'page-width'; };
   eventBus.on('pagesinit', () => {
-    toolbar.hidden = false;
     viewport.hidden = false;
-    status.hidden = true;
     pageCount.textContent = '/ ' + pdf.numPages;
     pageNumber.max = pdf.numPages;
     updatePageControls(viewer.currentPageNumber);
@@ -53,6 +62,19 @@ async function loadPaper() {
     new ResizeObserver(() => {
       if (viewer.currentScaleValue === 'page-width') fitWidth();
     }).observe(viewport);
+  });
+  eventBus.on('pagerendered', function showReader({ pageNumber: page, error }) {
+    if (page !== 1) return;
+    eventBus.off('pagerendered', showReader);
+    if (error) {
+      status.textContent = 'The paper PDF could not be displayed.';
+      return;
+    }
+    viewport.scrollTop = preview.scrollTop;
+    preview.hidden = true;
+    status.hidden = true;
+    navigation.hidden = false;
+    zoom.hidden = false;
   });
   eventBus.on('pagechanging', ({ pageNumber: page }) => updatePageControls(page));
 
@@ -78,7 +100,8 @@ async function loadPaper() {
 
 loadPaper().catch((error) => {
   status.hidden = false;
-  toolbar.hidden = true;
+  navigation.hidden = true;
+  zoom.hidden = true;
   viewport.hidden = true;
   status.textContent = error.missing ? 'The paper PDF is not yet available.' : 'The paper PDF could not be loaded.';
   if (!error.missing) console.error(error);

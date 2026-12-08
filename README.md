@@ -14,6 +14,8 @@ For media updates, run `node scripts/prepare-cdn.mjs` from the source asset work
 
 The Paper button opens `paper.html` in a new tab. The reader uses the published PDF in `assets/data/cdn.json`. A build without that entry uses the local `assets/paper.pdf` for preview.
 
+When replacing the paper, regenerate `assets/paper-first-page.webp` from the first page of the new PDF and update the image dimensions in `paper.html`.
+
 To serve the paper from the CDN, upload it under `sido-page/` with a content-hashed filename, `Content-Type: application/pdf` and `Content-Disposition: attachment; filename="HiFiScenes.pdf"`. Verify the CDN URL and add the filename under `assets/paper.pdf` in `assets/data/cdn.json`. The next build points the reader and download button at that URL.
 
 BibTeX is a placeholder (TBD).

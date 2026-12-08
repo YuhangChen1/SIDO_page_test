@@ -10,6 +10,7 @@ const mediaFiles = JSON.parse(await readFile('assets/data/cdn.json', 'utf8'));
 const urls = Object.fromEntries(Object.entries(mediaFiles).map(([path, key]) =>
   [path, 'https://static.cdn.inspatio.cn/sido-page/' + key]));
 const paperPath = 'assets/paper.pdf';
+const paperPreview = 'assets/paper-first-page.webp';
 await rm('dist', { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 
@@ -106,6 +107,12 @@ if (!urls[paperPath]) {
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
+}
+const previewData = (await readFile(paperPreview)).toString('base64');
+paperHtml = paperHtml.replace('src="' + paperPreview + '"', 'src="data:image/webp;base64,' + previewData + '"');
+for (const path of ['assets/css/sido.css', 'assets/css/paper.css']) {
+  const css = await readFile('dist' + urls[path], 'utf8');
+  paperHtml = paperHtml.replace('<link rel="stylesheet" href="' + path + '">', () => '<style>' + css.trim() + '</style>');
 }
 paperHtml = rewriteAssetLinks(paperHtml).replaceAll(pdfjs + '/', pdfjsDir + '/');
 await writeFile('dist/paper.html', paperHtml);

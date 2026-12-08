@@ -44,15 +44,19 @@
 .paper-download { min-height: 36px; margin-inline-start: auto; }
 
 .paper-stage { position: relative; flex: 1; }
-.paper-viewport { position: absolute; inset: 0; overflow: auto; }
+.paper-viewport, .paper-preview { position: absolute; inset: 0; overflow: auto; }
+.paper-preview { z-index: 1; padding: 9px 18px; background: var(--night); }
+.paper-preview img { width: 100%; height: auto; margin: 0 auto; }
 .paper-viewport:focus-visible { outline: 2px solid var(--lilac); outline-offset: -2px; }
 .paper-viewport .pdfViewer { --page-margin: 0 auto 12px; }
 .paper-status {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 20px;
+  z-index: 2;
+  bottom: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--plum);
   color: var(--lilac);
   text-align: center;
 }
