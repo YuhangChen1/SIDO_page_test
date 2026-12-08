@@ -1,4 +1,4 @@
-import { AnnotationMode, getDocument, GlobalWorkerOptions } from '../../node_modules/pdfjs-dist/legacy/build/pdf.mjs';
+import { AnnotationMode, getDocument, GlobalWorkerOptions, PDFDataRangeTransport } from '../../node_modules/pdfjs-dist/legacy/build/pdf.mjs';
 import { EventBus, LinkTarget, PDFLinkService, PDFViewer } from '../../node_modules/pdfjs-dist/legacy/web/pdf_viewer.mjs';
 
 const pdfjsRoot = new URL(document.body.dataset.pdfjsRoot, document.baseURI);
@@ -15,6 +15,49 @@ const pageNumber = document.getElementById('paper-page-number');
 const pageCount = document.getElementById('paper-page-count');
 const previous = document.getElementById('paper-prev');
 const next = document.getElementById('paper-next');
+const rangeChunkSize = 128 * 1024;
+
+async function openRangeTransport(url, onError) {
+  const controller = new AbortController();
+  const fetchRange = (begin, end) => fetch(url, {
+    headers: { Range: `bytes=${begin}-${end - 1}` },
+    signal: controller.signal,
+  });
+
+  // A CORS response can expose Content-Range even when Accept-Ranges is hidden.
+  const first = await fetchRange(0, rangeChunkSize);
+  const match = /^bytes 0-(\d+)\/(\d+)$/.exec(first.headers.get('Content-Range') ?? '');
+  const length = Number(match?.[2]);
+  if (first.status !== 206 || !Number.isSafeInteger(length) || length <= rangeChunkSize ||
+      Number(match?.[1]) !== rangeChunkSize - 1) {
+    await first.body?.cancel();
+    return null;
+  }
+  const initialData = new Uint8Array(await first.arrayBuffer());
+  if (initialData.length !== rangeChunkSize) return null;
+
+  return new class extends PDFDataRangeTransport {
+    async requestDataRange(begin, end) {
+      try {
+        const response = await fetchRange(begin, end);
+        if (response.status !== 206 ||
+            response.headers.get('Content-Range') !== `bytes ${begin}-${end - 1}/${length}`) {
+          await response.body?.cancel();
+          throw new Error('Unexpected PDF range response.');
+        }
+        const chunk = new Uint8Array(await response.arrayBuffer());
+        if (chunk.length !== end - begin) throw new Error('Incomplete PDF range response.');
+        if (!controller.signal.aborted) this.onDataRange(begin, chunk);
+      } catch (error) {
+        if (!controller.signal.aborted) onError(error);
+      }
+    }
+
+    abort() {
+      controller.abort();
+    }
+  }(length, initialData, true);
+}
 
 async function loadPaper() {
   const stylesheet = document.createElement('link');
@@ -25,14 +68,31 @@ async function loadPaper() {
     stylesheet.addEventListener('error', () => reject(new Error('PDF viewer styles could not be loaded.')), { once: true });
   });
   document.head.append(stylesheet);
-  const loadingTask = getDocument({
-    url: download.href,
+  const pdfOptions = {
+    docBaseUrl: download.href,
     cMapUrl: pdfjsAsset('cmaps/'),
     standardFontDataUrl: pdfjsAsset('standard_fonts/'),
     iccUrl: pdfjsAsset('iccs/'),
     wasmUrl: pdfjsAsset('wasm/'),
+  };
+  let loadingTask;
+  const pdfReady = openRangeTransport(download.href, (error) => {
+    showPaperError(error);
+    loadingTask.destroy().catch(console.error);
+  }).catch(() => null).then((range) => {
+    loadingTask = getDocument(range ? {
+      ...pdfOptions,
+      range,
+      rangeChunkSize,
+      disableAutoFetch: true,
+      disableStream: true,
+    } : {
+      ...pdfOptions,
+      url: download.href,
+    });
+    return loadingTask.promise;
   });
-  const [pdf] = await Promise.all([loadingTask.promise, stylesheetReady]);
+  const [pdf] = await Promise.all([pdfReady, stylesheetReady]);
 
   const eventBus = new EventBus();
   const linkService = new PDFLinkService({ eventBus, externalLinkTarget: LinkTarget.BLANK });
@@ -98,11 +158,14 @@ async function loadPaper() {
   await viewer.pagesPromise;
 }
 
-loadPaper().catch((error) => {
+function showPaperError(error) {
+  preview.hidden = false;
   status.hidden = false;
   navigation.hidden = true;
   zoom.hidden = true;
   viewport.hidden = true;
   status.textContent = error.missing ? 'The paper PDF is not yet available.' : 'The paper PDF could not be loaded.';
   if (!error.missing) console.error(error);
-});
+}
+
+loadPaper().catch(showPaperError);
