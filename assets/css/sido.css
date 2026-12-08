@@ -88,6 +88,7 @@ svg { display: block; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px/1 var(--sans); letter-spacing: .28em; }
 .header-nav { display: flex; gap: clamp(12px, 2.2vw, 30px); font: 500 11.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .header-nav a { text-decoration: none; opacity: .8; padding: 6px 0; border-bottom: 1px solid transparent; }
+.header-nav a[href="#real"], .header-nav a[href="#syn"] { text-transform: none; }
 .header-nav a:hover, .header-nav a.on { opacity: 1; border-bottom-color: currentColor; }
 .rail { position: fixed; left: 18px; top: 50%; z-index: 35; transform: translateY(-50%); }
 .rail-bars { display: grid; gap: 9px; }

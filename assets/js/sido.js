@@ -175,7 +175,7 @@
       const c = label(v.currentTime);
       if (!c) return;
       chip.classList.toggle('real', c.kind === 'real');
-      const pre = c.kind === 'real' ? 'SIDO-Real · ' : c.kind === 'syn' ? 'SIDO-Syn · ' : 'SIDO · ';
+      const pre = c.kind === 'real' ? 'HiFiScenes-Real · ' : c.kind === 'syn' ? 'HiFiScenes-Syn · ' : 'HiFiScenes · ';
       chip.querySelector('span').textContent = pre + c.title.replace(/^(Real|Syn) · /, '');
     });
     btn.addEventListener('click', () => {
@@ -342,12 +342,12 @@
   function initCharts() {
     const S = window.SIDO_STATS;
     if (!S) return;
-    sunburst($('#real-sunburst'), S.real.sunburst, { label: 'SIDO-Real scene types', unit: 'scenes', colors: PAL_REAL, onClick: filterReal });
-    sunburst($('#syn-sunburst'), S.syn.sunburst, { label: 'SIDO-Syn region types', unit: 'regions', colors: PAL_SYN, dark: true, childColor: (ch) => SYN_CAT_COL[ch.name] || '#cccccc' });
+    sunburst($('#real-sunburst'), S.real.sunburst, { label: 'HiFiScenes-Real scene types', unit: 'scenes', colors: PAL_REAL, onClick: filterReal });
+    sunburst($('#syn-sunburst'), S.syn.sunburst, { label: 'HiFiScenes-Syn region types', unit: 'regions', colors: PAL_SYN, dark: true, childColor: (ch) => SYN_CAT_COL[ch.name] || '#cccccc' });
     const sl = $('#syn-sunburst').nextElementSibling;
     if (sl) sl.innerHTML = '<span style="opacity:.7">Outer ring:</span> ' + Object.entries(SYN_CAT_COL).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('');
-    histogram($('#real-hist'), S.real.area, { label: 'SIDO-Real floor area histogram', median: S.real.area_median, ticks: [0, 200, 400, 600, 800] });
-    histogram($('#syn-hist'), S.syn.area, { label: 'SIDO-Syn floor area histogram', median: S.syn.area_median, ticks: [0, 1000, 2000, 3000, 4000] });
+    histogram($('#real-hist'), S.real.area, { label: 'HiFiScenes-Real floor area histogram', median: S.real.area_median, ticks: [0, 200, 400, 600, 800] });
+    histogram($('#syn-hist'), S.syn.area, { label: 'HiFiScenes-Syn floor area histogram', median: S.syn.area_median, ticks: [0, 1000, 2000, 3000, 4000] });
     $('#real-filter-clear').addEventListener('click', () => { $$('#real-gallery .tile').forEach((t) => t.classList.remove('out')); $('#real-filter-label').textContent = ''; $('#real-filter-clear').hidden = true; });
   }
 

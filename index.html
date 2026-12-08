@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#120b24">
-  <meta name="description" content="SIDO: a hybrid indoor scene dataset of real captures and synthetic scenes, large and densely furnished, where every object is an independent instance.">
+  <meta name="description" content="HiFiScenes: a hybrid indoor scene dataset of real captures and synthetic scenes, large and densely furnished, where every object is an independent instance.">
   <title>HiFiScenes: High-Fidelity 3D Scenes and Object Assets with Physical Properties.</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@
     <div class="intro-inner">
       <div class="intro-stage" data-stage="0" id="intro-stage">
         <div class="intro-slide intro-q intro-q-first">
-          <p class="intro-kicker">SIDO</p>
+          <p class="intro-kicker">HiFiScenes</p>
           <h1>Real indoor worlds are <em>vast</em>,<br>and <em>crowded</em> with objects.</h1>
           <p class="intro-sub">Scenes up to <b>3,958&nbsp;m²</b> · <b>330</b> spaces · <b>~150,000&nbsp;m²</b> in total</p>
         </div>
@@ -68,20 +68,20 @@
 
   <!-- ======================= HEADER + RAIL ======================= -->
   <header class="site-header" id="top">
-    <a class="brand" href="#hero" aria-label="Back to top"><img src="assets/img/mark.svg" alt="" width="22" height="22"><span>SIDO</span></a>
+    <a class="brand" href="#hero" aria-label="Back to top"><img src="assets/img/mark.svg" alt="" width="22" height="22"><span>HiFiScenes</span></a>
     <nav class="header-nav" aria-label="Sections">
-      <a href="#watch">Video</a><a href="#overview">Overview</a><a href="#real">SIDO-Real</a><a href="#syn">SIDO-Syn</a><a href="#explore">Explore 3D</a><a href="#bibtex">BibTeX</a>
+      <a href="#watch">Video</a><a href="#overview">Overview</a><a href="#real">HiFiScenes-Real</a><a href="#syn">HiFiScenes-Syn</a><a href="#explore">Explore 3D</a><a href="#bibtex">BibTeX</a>
     </nav>
   </header>
 
   <aside class="rail" id="rail" aria-label="Page sections">
     <div class="rail-bars" id="rail-bars"></div>
-    <div class="rail-card" id="rail-card"><span>Current section</span><strong id="rail-title">SIDO</strong><p id="rail-copy"></p></div>
+    <div class="rail-card" id="rail-card"><span>Current section</span><strong id="rail-title">HiFiScenes</strong><p id="rail-copy"></p></div>
   </aside>
 
   <main>
     <!-- ======================= HERO (HABI-style background video) ======================= -->
-    <section class="hero" id="hero" data-section="SIDO" data-copy="Real and synthetic indoor scenes, object by object.">
+    <section class="hero" id="hero" data-section="HiFiScenes" data-copy="Real and synthetic indoor scenes, object by object.">
       <video class="hero-video" id="hero-video" muted loop playsinline preload="auto" poster="assets/video/hero_poster.jpg" aria-hidden="true">
         <source src="assets/video/hero_720.webm" type="video/webm">
         <source src="assets/video/hero_720.mp4" type="video/mp4">
@@ -100,11 +100,11 @@
           <a class="btn btn-solid" href="#watch"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Watch the video</a>
         </div>
       </div>
-      <div class="hero-chip" id="hero-chip" aria-live="polite"><i></i><span>SIDO-Syn · overview</span></div>
+      <div class="hero-chip" id="hero-chip" aria-live="polite"><i></i><span>HiFiScenes-Syn · overview</span></div>
       <button class="hero-pause" id="hero-pause" type="button" aria-label="Pause background video"><span></span></button>
     </section>
 
-    <section class="stats" aria-label="SIDO at a glance">
+    <section class="stats" aria-label="HiFiScenes at a glance">
       <dl class="stats-grid">
         <div class="real"><dt>Real scenes, captured on site</dt><dd data-count="130">130</dd></div>
         <div class="real"><dt>m² of real indoor space</dt><dd data-count="15519">15,519</dd></div>
@@ -143,7 +143,7 @@
             <button type="button" data-task="1" aria-pressed="false"><img src="assets/watch/relight-109.webp" alt="">Lighting</button>
           </nav>
           <header class="watch-bar"><h2>WATCH</h2><a id="watch-film-open" href="assets/watch/film-v2.mp4" target="_blank" rel="noopener">▶ &nbsp;Watch full film</a></header>
-          <div class="room-heading"><p class="watch-kicker">SIDO-Real &nbsp;/&nbsp; Hesai #109</p><h3 id="room-title">Conference hall</h3></div>
+          <div class="room-heading"><p class="watch-kicker">HiFiScenes-Real &nbsp;/&nbsp; Hesai #109</p><h3 id="room-title">Conference hall</h3></div>
           <nav id="room-tasks" aria-label="Room experiments" inert></nav>
           <div id="room-detail" hidden><p id="room-description"></p><div id="room-actions"></div></div>
           <p id="room-move" hidden><kbd>W A S D</kbd> Move · Drag to look</p>
@@ -151,7 +151,7 @@
         </div>
       </div>
       <div id="watch-gallery" class="watch-gallery">
-        <header class="reel-heading"><p class="watch-kicker">SIDO-Real + SIDO-Syn &nbsp;/&nbsp; Robot workspaces</p><h3>Robots at work.</h3></header>
+        <header class="reel-heading"><p class="watch-kicker">HiFiScenes-Real + HiFiScenes-Syn &nbsp;/&nbsp; Robot workspaces</p><h3>Robots at work.</h3></header>
         <div id="work-track" class="work-track" aria-label="Interactive workspaces"></div>
         <div class="work-navigation"><div id="work-dots" role="group" aria-label="Choose workspace"></div><button id="work-play" type="button">Pause tour</button></div>
       </div>
@@ -163,25 +163,25 @@
     <section class="section section-paper" id="overview" data-section="Overview" data-copy="Two complementary subsets, one object-level format.">
       <div class="wrap narrow">
         <h2 class="caption-rule">OVERVIEW</h2>
-        <p class="tldr"><strong>TL;DR</strong> SIDO pairs 130 indoor spaces scanned on site with 200 large designer-built scenes. Both are released at the object level: each instance is geometrically verified and individually selectable.</p>
+        <p class="tldr"><strong>TL;DR</strong> HiFiScenes pairs 130 indoor spaces scanned on site with 200 large designer-built scenes. Both are released at the object level: each instance is geometrically verified and individually selectable.</p>
         <div class="abstract">
           <h3>Abstract</h3>
           <p>Research in embodied and spatial intelligence requires 3D scenes that can not only be observed and rendered, but also be used to construct tasks and perform object-level interactions in simulation. Existing open resources largely fall into two categories. Real-world scanned scenes offer realistic appearance, but are typically released as monolithic geometry: objects are hard to separate from the background and from one another, and physical properties such as collision geometry and mass are usually absent, limiting their direct use for object-level manipulation. Artist-created synthetic scenes provide complete object structures, yet their appearance still differs from the real world, and their manually designed layouts differ from real environments in object density and in the scale of operable space.</p>
-          <p>To this end, we present SIDO, a dataset comprising two complementary sets of indoor scene assets. The SIDO-Real subset contains 130 indoor scenes captured in real environments, covering a total area of approximately 15,500&nbsp;m² across 25 fine-grained scene types. The SIDO-Syn subset contains 200 indoor scenes with object-level annotations for 36K object instances across 750 categories. Crucially, both subsets provide per-instance annotations in the form of independent objects: each object instance is geometrically verified and individually selectable. These assets are intended to serve as a foundation for constructing simulation tasks, collecting robot data, and supporting subsequent evaluation in simulators.</p>
+          <p>To this end, we present HiFiScenes, a dataset comprising two complementary sets of indoor scene assets. The HiFiScenes-Real subset contains 130 indoor scenes captured in real environments, covering a total area of approximately 15,500&nbsp;m² across 25 fine-grained scene types. The HiFiScenes-Syn subset contains 200 indoor scenes with object-level annotations for 36K object instances across 750 categories. Crucially, both subsets provide per-instance annotations in the form of independent objects: each object instance is geometrically verified and individually selectable. These assets are intended to serve as a foundation for constructing simulation tasks, collecting robot data, and supporting subsequent evaluation in simulators.</p>
         </div>
         <div class="gap-cards">
           <article><span class="k">01</span><h4>Real scans</h4><p>Realistic appearance and layouts, but monolithic geometry without separable objects or physical properties.</p></article>
           <article><span class="k">02</span><h4>Synthetic scenes</h4><p>Complete object structures, but appearance and simplified layouts differ from real, densely furnished spaces.</p></article>
           <article><span class="k">03</span><h4>Integrated datasets</h4><p>Better scale and simulatability, but built by re-annotating earlier collections, so their scenes overlap with widely used data.</p></article>
-          <article class="hl"><span class="k">SIDO</span><h4>New, dense, large</h4><p>Newly created data with realistic layouts and large spatial scale, in two subsets with complementary strengths. Neither subset derives from existing datasets.</p></article>
+          <article class="hl"><span class="k">HiFiScenes</span><h4>New, dense, large</h4><p>Newly created data with realistic layouts and large spatial scale, in two subsets with complementary strengths. Neither subset derives from existing datasets.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- ======================= SIDO-REAL ======================= -->
-    <section class="section section-paper alt" id="real" data-section="SIDO-Real" data-copy="130 spaces scanned on site, with per-object instances.">
+    <!-- ======================= HiFiScenes-Real ======================= -->
+    <section class="section section-paper alt" id="real" data-section="HiFiScenes-Real" data-copy="130 spaces scanned on site, with per-object instances.">
       <div class="wrap">
-        <h2 class="caption-rule real">SIDO-REAL</h2>
+        <h2 class="caption-rule real">HiFiScenes-Real</h2>
         <div class="lede-row">
           <div>
             <p class="eyebrow real">Captured in real environments</p>
@@ -229,16 +229,16 @@
       </div>
     </section>
 
-    <!-- ======================= SIDO-SYN ======================= -->
-    <section class="section section-dark" id="syn" data-section="SIDO-Syn" data-copy="200 designer-built scenes; every object is a separate Blender object.">
+    <!-- ======================= HiFiScenes-Syn ======================= -->
+    <section class="section section-dark" id="syn" data-section="HiFiScenes-Syn" data-copy="200 designer-built scenes; every object is a separate Blender object.">
       <div class="wrap">
-        <h2 class="caption-rule light syn">SIDO-SYN</h2>
+        <h2 class="caption-rule light syn">HiFiScenes-Syn</h2>
         <div class="lede-row">
           <div>
             <p class="eyebrow syn">Built in Blender</p>
             <h3 class="lede light">Thousands of square metres — <span>assembled from independent objects.</span></h3>
           </div>
-          <p class="lede-copy light">SIDO-Syn scenes belong to six application-oriented categories, from homes and hotels to restaurants, retail, warehouses and industrial plants. Each scene is released as an editable Blender project in which every object is a separate Blender object with a semantic label and 3D geometric annotations.</p>
+          <p class="lede-copy light">HiFiScenes-Syn scenes belong to six application-oriented categories, from homes and hotels to restaurants, retail, warehouses and industrial plants. Each scene is released as an editable Blender project in which every object is a separate Blender object with a semantic label and 3D geometric annotations.</p>
         </div>
         <ul class="facts light">
           <li><b>200</b> scenes</li><li><b>6</b> categories</li><li><b>2,042</b> regions · <b>18</b> region types</li><li>median <b>446</b> m² · max <b>3,958</b> m²</li>
@@ -251,7 +251,7 @@
     <section class="section section-dark tight" id="explore" data-section="Explore 3D" data-copy="Recolour, drop and pull apart a synthetic scene in your browser.">
       <div class="wrap wide">
         <div class="viewer" id="viewer">
-          <aside class="v-side" id="v-side" aria-label="Scenes"><h5>SIDO-Syn scenes</h5></aside>
+          <aside class="v-side" id="v-side" aria-label="Scenes"><h5>HiFiScenes-Syn scenes</h5></aside>
           <div class="v-main" id="v-main">
             <canvas id="v-canvas" tabindex="0" aria-label="Interactive 3D scene"></canvas>
             <div class="v-float v-info" id="v-info"></div>
@@ -295,8 +295,8 @@
     <section class="section section-paper" id="bibtex" data-section="BibTeX" data-copy="Citation will be added with the paper.">
       <div class="wrap narrow">
         <h2 class="caption-rule">BIBTEX</h2>
-        <div class="bib"><button type="button" class="copy" id="bib-copy">Copy</button><pre id="bib-text">@misc{sido2026,
-  title  = {SIDO [full title TBD]},
+        <div class="bib"><button type="button" class="copy" id="bib-copy">Copy</button><pre id="bib-text">@misc{hifiscenes2026,
+  title  = {HiFiScenes: High-Fidelity 3D Scenes and Object Assets with Physical Properties},
   author = {[TBD]},
   year   = {2026},
   note   = {Citation will be updated when the paper is public}
@@ -306,7 +306,7 @@
   </main>
 
   <footer class="footer">
-    <p>SIDO project page. Page layout inspired by the EASG and HABI-12K project pages. 3D viewer built with three.js (MIT).</p>
+    <p>HiFiScenes project page. Page layout inspired by the EASG and HABI-12K project pages. 3D viewer built with three.js (MIT).</p>
   </footer>
 
   <script src="assets/data/video.js"></script>
