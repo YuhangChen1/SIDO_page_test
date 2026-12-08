@@ -6,6 +6,7 @@ const pdfjsAsset = (path) => new URL(path, pdfjsRoot).href;
 GlobalWorkerOptions.workerSrc = pdfjsAsset('legacy/build/pdf.worker.min.mjs');
 
 const status = document.getElementById('paper-status');
+const statusText = document.getElementById('paper-status-text');
 const navigation = document.getElementById('paper-navigation');
 const zoom = document.getElementById('paper-zoom');
 const preview = document.getElementById('paper-preview');
@@ -60,14 +61,12 @@ async function openRangeTransport(url, onError) {
 }
 
 async function loadPaper() {
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = pdfjsAsset('legacy/web/pdf_viewer.css');
-  const stylesheetReady = new Promise((resolve, reject) => {
-    stylesheet.addEventListener('load', resolve, { once: true });
-    stylesheet.addEventListener('error', () => reject(new Error('PDF viewer styles could not be loaded.')), { once: true });
-  });
-  document.head.append(stylesheet);
+  const assets = window.paperAssets;
+  if (assets.worker) {
+    GlobalWorkerOptions.workerPort = assets.worker;
+    assets.worker.addEventListener('error', () => showPaperError(new Error('PDF worker failed to start.')), { once: true });
+  }
+  statusText.textContent = 'Retrieving paper…';
   const pdfOptions = {
     docBaseUrl: download.href,
     cMapUrl: pdfjsAsset('cmaps/'),
@@ -92,7 +91,8 @@ async function loadPaper() {
     });
     return loadingTask.promise;
   });
-  const [pdf] = await Promise.all([pdfReady, stylesheetReady]);
+  const [pdf] = await Promise.all([pdfReady, assets.stylesheet]);
+  statusText.textContent = 'Rendering first page…';
 
   const eventBus = new EventBus();
   const linkService = new PDFLinkService({ eventBus, externalLinkTarget: LinkTarget.BLANK });
@@ -127,7 +127,8 @@ async function loadPaper() {
     if (page !== 1) return;
     eventBus.off('pagerendered', showReader);
     if (error) {
-      status.textContent = 'The paper PDF could not be displayed.';
+      status.classList.add('is-error');
+      statusText.textContent = 'The paper PDF could not be displayed.';
       return;
     }
     viewport.scrollTop = preview.scrollTop;
@@ -164,7 +165,8 @@ function showPaperError(error) {
   navigation.hidden = true;
   zoom.hidden = true;
   viewport.hidden = true;
-  status.textContent = error.missing ? 'The paper PDF is not yet available.' : 'The paper PDF could not be loaded.';
+  status.classList.add('is-error');
+  statusText.textContent = error.missing ? 'The paper PDF is not yet available.' : 'The paper PDF could not be loaded.';
   if (!error.missing) console.error(error);
 }
 

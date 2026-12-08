@@ -27,7 +27,10 @@
         <a class="btn btn-solid paper-download" id="paper-download" href="assets/paper.pdf" download="HiFiScenes.pdf">Download PDF</a>
       </div>
       <div class="paper-stage">
-        <div class="paper-status" id="paper-status" role="status">Loading PDF…</div>
+        <div class="paper-status" id="paper-status" role="status">
+          <span id="paper-status-text">Preparing PDF viewer…</span>
+          <span class="paper-progress" aria-hidden="true"></span>
+        </div>
         <div class="paper-preview" id="paper-preview">
           <img src="assets/paper-first-page.webp" width="812" height="1050" alt="First page of the HiFiScenes paper" fetchpriority="high" elementtiming="paper-preview">
         </div>
@@ -38,6 +41,26 @@
       <noscript><p class="paper-noscript">Enable JavaScript to read the paper here, or <a href="assets/paper.pdf" target="_blank" rel="noopener">get the PDF</a>.</p></noscript>
     </section>
   </main>
-  <script type="module" src="assets/js/paper.js"></script>
+  <script>
+    // Begin the independent stylesheet and worker requests before the viewer module arrives.
+    const pdfRoot = new URL(document.body.dataset.pdfjsRoot, document.baseURI);
+    window.paperAssets = {
+      worker: new Worker(new URL('legacy/build/pdf.worker.min.mjs', pdfRoot), { type: 'module' }),
+      stylesheet: new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = new URL('legacy/web/pdf_viewer.css', pdfRoot);
+        link.onload = resolve;
+        link.onerror = () => reject(new Error('PDF viewer styles could not be loaded.'));
+        document.head.append(link);
+      }),
+    };
+    window.paperAssets.stylesheet.catch(() => {});
+    window.paperAssets.worker.addEventListener('error', () => {
+      window.paperAssets.worker.terminate();
+      window.paperAssets.worker = null;
+    }, { once: true });
+  </script>
+  <script type="module" src="assets/js/paper.js" onerror="document.getElementById('paper-status').classList.add('is-error'); document.getElementById('paper-status-text').textContent = 'The PDF viewer could not be loaded.'"></script>
 </body>
 </html>

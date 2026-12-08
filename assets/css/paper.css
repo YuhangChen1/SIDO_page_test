@@ -54,11 +54,39 @@
   z-index: 2;
   bottom: 12px;
   right: 12px;
-  padding: 6px 12px;
+  width: min(260px, calc(100% - 24px));
+  padding: 11px 14px;
   border-radius: 8px;
   background: var(--plum);
   color: var(--lilac);
-  text-align: center;
+  font: 500 .8rem/1.4 var(--sans);
+  box-shadow: 0 3px 18px #0005;
+}
+.paper-progress {
+  display: block;
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  margin-top: 9px;
+  border-radius: 6px;
+  background: var(--deep);
+}
+.paper-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--plum-2), var(--lilac), var(--plum-2));
+  animation: paper-loading 1.4s ease-in-out infinite;
+}
+.paper-status.is-error .paper-progress { display: none; }
+@keyframes paper-loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(365%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-progress::after { animation: none; width: 100%; opacity: .65; }
 }
 .paper-noscript { margin: 0; padding: 0 20px 20px; text-align: center; }
 
