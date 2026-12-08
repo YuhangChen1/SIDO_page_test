@@ -208,7 +208,6 @@
   /* ---------------- charts ---------------- */
   // Categorical palette for the inner rings (fixed order). Outer ring: lighter/darker steps of the parent hue.
   const PAL_REAL = ['#6e4fe0', '#e08a3c', '#2f9e8f', '#c2508a', '#4f86d9', '#9a7b2f', '#7d5fb0', '#d0614a', '#5a8f3a'];
-  const PAL_SYN = ['#8d6cf5', '#f2a65a', '#3fb8a5', '#e06aa4', '#5f9cf0', '#d8b04a', '#a58bff', '#ef7a5f', '#78b85a', '#b78ee8', '#e2c27a', '#62c3d6', '#f08fb8', '#9fb7f2', '#c9a26a', '#8bd0a2', '#d59de8', '#a9a9c8'];
   const SYN_CAT_COL = { Residential: '#f4c98f', Hotel: '#e9a3c4', Restaurant: '#f29a7a', Retail: '#9fd3c8', Warehouse: '#a9b8f0', Industrial: '#c7b8e6' };
   function shade(hex, k) {
     const n = parseInt(hex.slice(1), 16);
@@ -236,15 +235,16 @@
     const paths = [];
     data.forEach((d, i) => {
       const col = opts.colors[i % opts.colors.length];
+      const children = d.children || [];
       const a1 = a + (d.value / total) * Math.PI * 2;
-      const inner = svgEl('path', { d: arc(c, c, 78, 140, a, a1), fill: col });
+      const inner = svgEl('path', { d: arc(c, c, 78, children.length ? 140 : 192, a, a1), fill: col });
       inner.dataset.l = d.name;
       paths.push({ el: inner, d, parent: null, col });
       svg.appendChild(inner);
       let b = a;
-      d.children.forEach((ch, j) => {
+      children.forEach((ch, j) => {
         const b1 = b + (ch.value / total) * Math.PI * 2;
-        const ccol = opts.childColor ? opts.childColor(ch, col, j) : shade(col, 0.25 + 0.45 * (j / Math.max(1, d.children.length)));
+        const ccol = shade(col, 0.25 + 0.45 * (j / children.length));
         const outer = svgEl('path', { d: arc(c, c, 142, 192, b, b1), fill: ccol });
         paths.push({ el: outer, d: ch, parent: d, col: ccol });
         svg.appendChild(outer);
@@ -331,9 +331,9 @@
   }
   function filterReal(d, parent) {
     const lab = $('#real-filter-label'); const clr = $('#real-filter-clear');
-    const key = parent ? 'l3' : 'l2';
+    const types = new Set(parent ? [d.name] : d.children.map((child) => child.name));
     let shown = 0;
-    $$('#real-gallery .tile').forEach((t) => { const ok = t.dataset[key] === d.name; t.classList.toggle('out', !ok); shown += ok; });
+    $$('#real-gallery .tile').forEach((t) => { const ok = types.has(t.dataset.l3); t.classList.toggle('out', !ok); shown += ok; });
     lab.textContent = `· ${d.name}` + (shown ? '' : ' (no gallery render for this type yet)');
     clr.hidden = false;
     if (!shown) $$('#real-gallery .tile').forEach((t) => t.classList.remove('out'));
@@ -343,11 +343,9 @@
     const S = window.SIDO_STATS;
     if (!S) return;
     sunburst($('#real-sunburst'), S.real.sunburst, { label: 'HiFiScenes-Real scene types', unit: 'scenes', colors: PAL_REAL, onClick: filterReal });
-    sunburst($('#syn-sunburst'), S.syn.sunburst, { label: 'HiFiScenes-Syn region types', unit: 'regions', colors: PAL_SYN, dark: true, childColor: (ch) => SYN_CAT_COL[ch.name] || '#cccccc' });
-    const sl = $('#syn-sunburst').nextElementSibling;
-    if (sl) sl.innerHTML = '<span style="opacity:.7">Outer ring:</span> ' + Object.entries(SYN_CAT_COL).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('');
+    sunburst($('#syn-sunburst'), S.syn.sunburst, { label: 'HiFiScenes-Syn regions by scene category', unit: 'regions', colors: S.syn.sunburst.map((item) => SYN_CAT_COL[item.name]), dark: true });
     histogram($('#real-hist'), S.real.area, { label: 'HiFiScenes-Real floor area histogram', median: S.real.area_median, ticks: [0, 200, 400, 600, 800] });
-    histogram($('#syn-hist'), S.syn.area, { label: 'HiFiScenes-Syn floor area histogram', median: S.syn.area_median, ticks: [0, 1000, 2000, 3000, 4000] });
+    histogram($('#syn-hist'), S.syn.area, { label: 'HiFiScenes-Syn recorded design area histogram', median: S.syn.area_median, ticks: [0, 200, 400, 600, 800] });
     $('#real-filter-clear').addEventListener('click', () => { $$('#real-gallery .tile').forEach((t) => t.classList.remove('out')); $('#real-filter-label').textContent = ''; $('#real-filter-clear').hidden = true; });
   }
 

@@ -29,7 +29,7 @@
         <div class="intro-slide intro-q intro-q-first">
           <p class="intro-kicker">HiFiScenes</p>
           <h1>Real indoor worlds are <em>vast</em>,<br>and <em>crowded</em> with objects.</h1>
-          <p class="intro-sub">Scenes up to <b>3,958&nbsp;m²</b> · <b>330</b> spaces · <b>~150,000&nbsp;m²</b> in total</p>
+          <p class="intro-sub"><b>200+</b> real scenes captured on site · <b>200+</b> generated scenes</p>
         </div>
         <div class="intro-slide intro-cmp">
           <div class="intro-visual">
@@ -106,12 +106,12 @@
 
     <section class="stats" aria-label="HiFiScenes at a glance">
       <dl class="stats-grid">
-        <div class="real"><dt>Real scenes, captured on site</dt><dd data-count="130">130</dd></div>
-        <div class="real"><dt>m² of real indoor space</dt><dd data-count="15519">15,519</dd></div>
-        <div class="real"><dt>Object instances in real scenes</dt><dd data-count="8606">8,606</dd></div>
-        <div class="syn"><dt>Synthetic scenes</dt><dd data-count="200">200</dd></div>
-        <div class="syn"><dt>Independent synthetic objects</dt><dd data-count="36112">36,112</dd></div>
-        <div class="syn"><dt>Synthetic object categories</dt><dd data-count="750">750</dd></div>
+        <div class="real"><dt>Real scenes captured on site</dt><dd><span data-count="200">200</span>+</dd></div>
+        <div class="real"><dt>m² of estimated real floor area</dt><dd data-count="21043">21,043</dd></div>
+        <div class="real"><dt>Identified object records in real scenes</dt><dd data-count="23415">23,415</dd></div>
+        <div class="syn"><dt>Generated scenes</dt><dd><span data-count="200">200</span>+</dd></div>
+        <div class="syn"><dt>Identified object placements in generated scenes</dt><dd data-count="316600">316,600</dd></div>
+        <div class="syn"><dt>Local object labels in generated scenes</dt><dd data-count="2776">2,776</dd></div>
       </dl>
     </section>
 
@@ -163,11 +163,11 @@
     <section class="section section-paper" id="overview" data-section="Overview" data-copy="Two complementary subsets, one object-level format.">
       <div class="wrap narrow">
         <h2 class="caption-rule">OVERVIEW</h2>
-        <p class="tldr"><strong>TL;DR</strong> HiFiScenes pairs 130 indoor spaces scanned on site with 200 large designer-built scenes. Both are released at the object level: each instance is geometrically verified and individually selectable.</p>
+        <p class="tldr"><strong>TL;DR</strong> HiFiScenes pairs 200+ indoor spaces scanned on site with 200+ large designer-built scenes. Both are released at the object level: each instance is geometrically verified and individually selectable.</p>
         <div class="abstract">
           <h3>Abstract</h3>
           <p>Research in embodied and spatial intelligence requires 3D scenes that can not only be observed and rendered, but also be used to construct tasks and perform object-level interactions in simulation. Existing open resources largely fall into two categories. Real-world scanned scenes offer realistic appearance, but are typically released as monolithic geometry: objects are hard to separate from the background and from one another, and physical properties such as collision geometry and mass are usually absent, limiting their direct use for object-level manipulation. Artist-created synthetic scenes provide complete object structures, yet their appearance still differs from the real world, and their manually designed layouts differ from real environments in object density and in the scale of operable space.</p>
-          <p>To this end, we present HiFiScenes, a dataset comprising two complementary sets of indoor scene assets. The HiFiScenes-Real subset contains 130 indoor scenes captured in real environments, covering a total area of approximately 15,500&nbsp;m² across 25 fine-grained scene types. The HiFiScenes-Syn subset contains 200 indoor scenes with object-level annotations for 36K object instances across 750 categories. Crucially, both subsets provide per-instance annotations in the form of independent objects: each object instance is geometrically verified and individually selectable. These assets are intended to serve as a foundation for constructing simulation tasks, collecting robot data, and supporting subsequent evaluation in simulators.</p>
+          <p>To this end, we present HiFiScenes, a dataset comprising two complementary sets of indoor scene assets. The December 7, 2026 delivery snapshot includes 204 captured indoor scenes across 28 fine-grained types, covering an estimated 21,043&nbsp;m², and 200 generated indoor scenes across 6 scene categories. The report identifies 23,415 object records in HiFiScenes-Real and 316,600 explicit object placements in HiFiScenes-Syn. These assets are intended to serve as a foundation for constructing simulation tasks, collecting robot data, and supporting subsequent evaluation in simulators.</p>
         </div>
         <div class="gap-cards">
           <article><span class="k">01</span><h4>Real scans</h4><p>Realistic appearance and layouts, but monolithic geometry without separable objects or physical properties.</p></article>
@@ -179,7 +179,7 @@
     </section>
 
     <!-- ======================= HiFiScenes-Real ======================= -->
-    <section class="section section-paper alt" id="real" data-section="HiFiScenes-Real" data-copy="130 spaces scanned on site, with per-object instances.">
+    <section class="section section-paper alt" id="real" data-section="HiFiScenes-Real" data-copy="200+ spaces scanned on site, with per-object instances.">
       <div class="wrap">
         <h2 class="caption-rule real">HiFiScenes-Real</h2>
         <div class="lede-row">
@@ -187,11 +187,13 @@
             <p class="eyebrow real">Captured in real environments</p>
             <h3 class="lede">Real appearance, real clutter — <span>with every object accounted for.</span></h3>
           </div>
-          <p class="lede-copy">Each scene is an independently captured, complete indoor space, released as a 3DGS reconstruction with its capture trajectory and a whole-scene triangle mesh. Each scene also has an Isaac&nbsp;Sim stage that combines the 3DGS with room-level collision geometry and per-object models placed at the positions of the captured objects.</p>
+          <p class="lede-copy">HiFiScenes-Real contains independently captured indoor spaces. The capture archive holds 204 3DGS reconstructions with capture trajectories and 50 standalone scan meshes. Isaac&nbsp;Sim stages combine the 3DGS with room-level collision geometry and per-object models placed at the positions of the captured objects.</p>
         </div>
         <ul class="facts">
-          <li><b>130</b> scenes</li><li><b>15,519</b> m² in total</li><li><b>9</b> types · <b>25</b> fine-grained</li><li>median <b>82</b> m² · max <b>832</b> m²</li>
-          <li><b>406,680</b> capture poses</li><li><b>8,606</b> object instances</li><li><b>8,464</b> with rigid body &amp; mass</li><li><b>148</b> categories (≥5 instances)</li>
+          <li><b>200+</b> scenes</li><li><b>21,043</b> m² of estimated floor area</li><li><b>4</b> broad types · <b>28</b> fine-grained types</li><li>median <b>71</b> m² · max <b>832</b> m²</li>
+          <li><b>619,065</b> capture poses</li><li><b>23,415</b> identified object records</li><li><b>3,313</b> local object labels</li>
+          <li><b>11,347</b> of <b>23,415</b> assessed objects have dynamic rigid bodies</li>
+          <li><b>23,410</b> of <b>23,415</b> assessed objects have collision geometry</li>
         </ul>
 
         <div class="panel bev-panel" id="bev-panel">
@@ -214,11 +216,11 @@
 
         <div class="split">
           <figure class="panel chart-panel">
-            <figcaption><h4>Scene types</h4><p>Inner ring: 9 types · outer ring: 25 fine-grained types. Hover a slice; click to filter the gallery.</p></figcaption>
+            <figcaption><h4>Scene types</h4><p>The inner ring shows 4 broad types and the outer ring shows 28 fine-grained types. Click a slice to filter the gallery.</p></figcaption>
             <div class="sunburst" id="real-sunburst"></div>
           </figure>
           <figure class="panel chart-panel">
-            <figcaption><h4>Floor area per scene</h4><p>Concentrated between 40 and 140&nbsp;m² (median 82&nbsp;m²), with a tail beyond 200&nbsp;m² up to 832&nbsp;m².</p></figcaption>
+            <figcaption><h4>Estimated floor area per scene</h4><p>204 capture catalog estimates with a median of 71&nbsp;m² and a maximum of 832&nbsp;m².</p></figcaption>
             <div class="hist" id="real-hist"></div>
           </figure>
         </div>
@@ -241,8 +243,11 @@
           <p class="lede-copy light">HiFiScenes-Syn scenes belong to six application-oriented categories, from homes and hotels to restaurants, retail, warehouses and industrial plants. Each scene is released as an editable Blender project in which every object is a separate Blender object with a semantic label and 3D geometric annotations.</p>
         </div>
         <ul class="facts light">
-          <li><b>200</b> scenes</li><li><b>6</b> categories</li><li><b>2,042</b> regions · <b>18</b> region types</li><li>median <b>446</b> m² · max <b>3,958</b> m²</li>
-          <li><b>134,347</b> m² in total</li><li><b>36,112</b> placed objects</li><li><b>750</b> object categories</li>
+          <li><b>200+</b> scenes</li><li><b>6</b> scene categories</li><li><b>2,451</b> recorded regions across <b>188</b> scenes</li>
+          <li><b>316,600</b> identified object placements</li><li><b>2,776</b> local object labels</li>
+          <li><b>137,130</b> of <b>316,401</b> assessed objects have dynamic rigid bodies</li>
+          <li><b>316,347</b> of <b>316,401</b> assessed objects have collision geometry</li>
+          <li><b>616</b> of <b>310,497</b> assessed objects have confirmed active joints assigned to them</li>
         </ul>
       </div>
     </section>
@@ -278,11 +283,11 @@
 
         <div class="split dark">
           <figure class="panel chart-panel dark">
-            <figcaption><h4>Region types</h4><p>Inner ring: 18 region types over 2,042 regions · outer ring: the scene category each region belongs to.</p></figcaption>
+            <figcaption><h4>Recorded regions by scene category</h4><p>2,451 recorded regions grouped by the category of their parent scenes.</p></figcaption>
             <div class="sunburst" id="syn-sunburst"></div>
           </figure>
           <figure class="panel chart-panel dark">
-            <figcaption><h4>Floor area per scene</h4><p>Median 446&nbsp;m²; the largest scenes exceed 3,000&nbsp;m², providing complete spaces for cross-region mobility and manipulation.</p></figcaption>
+            <figcaption><h4>Recorded design area per scene</h4><p>Design area is available for 10 of 200 scenes, with a median of 312&nbsp;m² and a maximum of 760&nbsp;m².</p></figcaption>
             <div class="hist" id="syn-hist"></div>
           </figure>
         </div>

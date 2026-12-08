@@ -1,1 +1,287 @@
-window.SIDO_STATS={"real":{"n":130,"sunburst":[{"name":"Office","value":40,"children":[{"name":"Meeting & Training Room","value":23},{"name":"Private Office","value":15},{"name":"Open-plan Office","value":2}]},{"name":"Home","value":23,"children":[{"name":"Apartment","value":23}]},{"name":"Dining & Services","value":19,"children":[{"name":"Chinese Restaurant","value":7},{"name":"Banquet Hall","value":5},{"name":"Beauty Salon","value":3},{"name":"Billiard Hall","value":2},{"name":"Canteen","value":1},{"name":"Hotpot Restaurant","value":1}]},{"name":"Hotel & Lodging","value":17,"children":[{"name":"Hotel Public Area","value":10},{"name":"Hotel Guest Rooms","value":4},{"name":"Boutique Inn Rooms","value":3}]},{"name":"Education","value":17,"children":[{"name":"Classroom","value":8},{"name":"Art & Maker Room","value":3},{"name":"Multi-purpose Classroom","value":2},{"name":"Teaching Lab","value":2},{"name":"Training Center","value":2}]},{"name":"Specialty Retail","value":8,"children":[{"name":"Building Materials Store","value":3},{"name":"Apparel Store","value":2},{"name":"Home Furnishing Store","value":2},{"name":"Car Showroom","value":1}]},{"name":"Parking Garage","value":3,"children":[{"name":"Underground Garage","value":3}]},{"name":"Exhibition","value":2,"children":[{"name":"Product Showroom","value":2}]},{"name":"Industrial","value":1,"children":[{"name":"Painting Workshop","value":1}]}],"n_l2":9,"n_l3":25,"area":{"edges":[0.0,20.0,40.0,60.0,80.0,100.0,120.0,140.0,160.0,180.0,200.0,220.0,240.0,260.0,280.0,300.0,320.0,340.0,360.0,380.0,400.0,420.0,440.0,460.0,480.0,500.0,520.0,540.0,560.0,580.0,600.0,620.0,640.0,660.0,680.0,700.0,720.0,740.0,760.0,780.0,800.0,820.0,840.0],"counts":[0,13,25,26,10,11,13,8,6,3,2,1,5,0,2,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1]},"area_median":81.96000000000001,"area_max":831.95,"area_total":15518.939999999999},"syn":{"n":200,"sunburst":[{"name":"Other","value":445,"children":[{"name":"Residential","value":4},{"name":"Hotel","value":28},{"name":"Restaurant","value":112},{"name":"Retail","value":17},{"name":"Warehouse","value":106},{"name":"Industrial","value":178}]},{"name":"Service & Utility","value":205,"children":[{"name":"Residential","value":12},{"name":"Hotel","value":61},{"name":"Restaurant","value":22},{"name":"Retail","value":51},{"name":"Warehouse","value":38},{"name":"Industrial","value":21}]},{"name":"Loading & Dock","value":144,"children":[{"name":"Hotel","value":2},{"name":"Restaurant","value":23},{"name":"Retail","value":31},{"name":"Warehouse","value":72},{"name":"Industrial","value":16}]},{"name":"Storage","value":144,"children":[{"name":"Residential","value":5},{"name":"Hotel","value":67},{"name":"Restaurant","value":7},{"name":"Retail","value":26},{"name":"Warehouse","value":35},{"name":"Industrial","value":4}]},{"name":"Lobby & Entrance","value":143,"children":[{"name":"Residential","value":30},{"name":"Hotel","value":68},{"name":"Restaurant","value":18},{"name":"Retail","value":27}]},{"name":"Toilet & Bath","value":135,"children":[{"name":"Residential","value":36},{"name":"Hotel","value":78},{"name":"Restaurant","value":12},{"name":"Retail","value":5},{"name":"Industrial","value":4}]},{"name":"Circulation","value":117,"children":[{"name":"Residential","value":10},{"name":"Hotel","value":56},{"name":"Restaurant","value":22},{"name":"Retail","value":13},{"name":"Warehouse","value":14},{"name":"Industrial","value":2}]},{"name":"Kitchen","value":106,"children":[{"name":"Residential","value":28},{"name":"Restaurant","value":78}]},{"name":"Sales Floor","value":93,"children":[{"name":"Restaurant","value":3},{"name":"Retail","value":86},{"name":"Warehouse","value":3},{"name":"Industrial","value":1}]},{"name":"Picking & Packing","value":83,"children":[{"name":"Hotel","value":1},{"name":"Restaurant","value":2},{"name":"Retail","value":3},{"name":"Warehouse","value":70},{"name":"Industrial","value":7}]},{"name":"Office & Study","value":81,"children":[{"name":"Residential","value":22},{"name":"Hotel","value":34},{"name":"Restaurant","value":3},{"name":"Retail","value":4},{"name":"Warehouse","value":16},{"name":"Industrial","value":2}]},{"name":"Living","value":71,"children":[{"name":"Residential","value":38},{"name":"Hotel","value":28},{"name":"Restaurant","value":5}]},{"name":"Production","value":64,"children":[{"name":"Hotel","value":10},{"name":"Restaurant","value":3},{"name":"Warehouse","value":16},{"name":"Industrial","value":35}]},{"name":"Checkout & Reception","value":61,"children":[{"name":"Hotel","value":20},{"name":"Restaurant","value":5},{"name":"Retail","value":35},{"name":"Warehouse","value":1}]},{"name":"Dining","value":59,"children":[{"name":"Residential","value":18},{"name":"Hotel","value":2},{"name":"Restaurant","value":38},{"name":"Warehouse","value":1}]},{"name":"Outdoor & Balcony","value":50,"children":[{"name":"Residential","value":7},{"name":"Hotel","value":13},{"name":"Restaurant","value":6},{"name":"Retail","value":4},{"name":"Warehouse","value":13},{"name":"Industrial","value":7}]},{"name":"Bedroom","value":33,"children":[{"name":"Residential","value":33}]},{"name":"Guest Room","value":8,"children":[{"name":"Hotel","value":8}]}],"n_regions":2042,"n_types":18,"cats":{"Residential":39,"Hotel":32,"Restaurant":27,"Retail":37,"Warehouse":35,"Industrial":30},"area":{"edges":[0.0,100.0,200.0,300.0,400.0,500.0,600.0,700.0,800.0,900.0,1000.0,1100.0,1200.0,1300.0,1400.0,1500.0,1600.0,1700.0,1800.0,1900.0,2000.0,2100.0,2200.0,2300.0,2400.0,2500.0,2600.0,2700.0,2800.0,2900.0,3000.0,3100.0,3200.0,3300.0,3400.0,3500.0,3600.0,3700.0,3800.0,3900.0,4000.0],"counts":[27,23,12,26,24,10,8,13,13,7,5,2,2,2,4,3,2,2,2,1,1,2,0,2,1,0,0,1,1,1,0,0,1,0,0,1,0,0,0,1]},"area_median":446.05,"area_max":3958.0,"area_total":134347.0}};
+// HiFiScenes delivery snapshot, 2026-12-07 (scene_summary.csv).
+window.SIDO_STATS = {
+  "real": {
+    "sunburst": [
+      {
+        "name": "Commercial, Public & Exhibition",
+        "value": 77,
+        "children": [
+          {
+            "name": "Boutique Inn Rooms",
+            "value": 13
+          },
+          {
+            "name": "Chinese Restaurant",
+            "value": 13
+          },
+          {
+            "name": "Hotel Public Area",
+            "value": 12
+          },
+          {
+            "name": "Hotel Guest Rooms",
+            "value": 10
+          },
+          {
+            "name": "Banquet Hall",
+            "value": 8
+          },
+          {
+            "name": "Beauty Salon",
+            "value": 4
+          },
+          {
+            "name": "Building Materials Store",
+            "value": 3
+          },
+          {
+            "name": "Home Furnishing Store",
+            "value": 3
+          },
+          {
+            "name": "Product Showroom",
+            "value": 3
+          },
+          {
+            "name": "Apparel Store",
+            "value": 2
+          },
+          {
+            "name": "Billiard Hall",
+            "value": 2
+          },
+          {
+            "name": "Canteen",
+            "value": 2
+          },
+          {
+            "name": "Car Showroom",
+            "value": 1
+          },
+          {
+            "name": "Hotpot Restaurant",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "name": "Office & Education",
+        "value": 72,
+        "children": [
+          {
+            "name": "Meeting & Training Room",
+            "value": 25
+          },
+          {
+            "name": "Private Office",
+            "value": 20
+          },
+          {
+            "name": "Classroom",
+            "value": 8
+          },
+          {
+            "name": "Teaching Lab",
+            "value": 5
+          },
+          {
+            "name": "Training Center",
+            "value": 5
+          },
+          {
+            "name": "Art & Maker Room",
+            "value": 4
+          },
+          {
+            "name": "Open-plan Office",
+            "value": 3
+          },
+          {
+            "name": "Multi-purpose Classroom",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "name": "Residential",
+        "value": 53,
+        "children": [
+          {
+            "name": "Apartment",
+            "value": 48
+          },
+          {
+            "name": "Underground Garage",
+            "value": 3
+          },
+          {
+            "name": "Community Activity Center",
+            "value": 1
+          },
+          {
+            "name": "Detached or Terraced House",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "name": "Storage & Equipment",
+        "value": 2,
+        "children": [
+          {
+            "name": "Painting Workshop",
+            "value": 1
+          },
+          {
+            "name": "Parcel Sorting & Loading",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "area": {
+      "edges": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        320,
+        340,
+        360,
+        380,
+        400,
+        420,
+        440,
+        460,
+        480,
+        500,
+        520,
+        540,
+        560,
+        580,
+        600,
+        620,
+        640,
+        660,
+        680,
+        700,
+        720,
+        740,
+        760,
+        780,
+        800,
+        820,
+        840
+      ],
+      "counts": [
+        2,
+        31,
+        48,
+        35,
+        17,
+        17,
+        16,
+        8,
+        7,
+        3,
+        2,
+        2,
+        5,
+        1,
+        4,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "area_median": 71.23
+  },
+  "syn": {
+    "sunburst": [
+      {
+        "name": "Residential",
+        "value": 385
+      },
+      {
+        "name": "Hotel",
+        "value": 556
+      },
+      {
+        "name": "Restaurant",
+        "value": 380
+      },
+      {
+        "name": "Retail",
+        "value": 389
+      },
+      {
+        "name": "Warehouse",
+        "value": 393
+      },
+      {
+        "name": "Industrial",
+        "value": 348
+      }
+    ],
+    "area": {
+      "edges": [
+        0,
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "counts": [
+        2,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "area_median": 311.8664
+  }
+};
