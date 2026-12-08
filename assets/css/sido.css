@@ -132,7 +132,7 @@ svg { display: block; }
 /* ---------------- stats ---------------- */
 .stats { background: var(--deep); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
 .stats-grid { width: min(1180px, 100% - 32px); margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
-.stats-grid > div { display: flex; flex-direction: column-reverse; justify-content: center; min-height: 118px; padding: 16px clamp(8px, 1.5vw, 22px); border-right: 1px solid var(--line-dark); }
+.stats-grid > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; min-height: 118px; padding: 16px clamp(8px, 1.5vw, 22px); border-right: 1px solid var(--line-dark); }
 .stats-grid > div:last-child { border-right: 0; }
 .stats-grid dt { color: rgba(230, 221, 255, .62); font-size: .8rem; line-height: 1.3; }
 .stats-grid dd { margin: 0 0 6px; color: #fff; font: 600 clamp(1.5rem, 2.6vw, 2.5rem)/1.1 var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
