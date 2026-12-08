@@ -6,5 +6,8 @@
   },
   "devDependencies": {
     "esbuild": "0.28.1"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.6.205"
   }
 }

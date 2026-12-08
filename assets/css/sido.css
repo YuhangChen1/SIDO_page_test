@@ -110,9 +110,8 @@ svg { display: block; }
 .hero-content { position: relative; z-index: 2; width: min(1180px, 100% - 32px); margin: 0 auto; padding: 120px 0 clamp(64px, 9vh, 110px); }
 .eyebrow { margin: 0 0 14px; color: var(--violet); font: 500 12px/1.2 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
 .hero .eyebrow { color: var(--lilac); }
-.hero-title { margin: 0; font: 400 clamp(4.4rem, 15vw, 11rem)/.85 var(--serif); letter-spacing: -.02em; text-shadow: 0 10px 60px rgba(110, 79, 224, .55); }
+.hero-title { margin: 0; font: 400 clamp(2.75rem, 15vw, 11rem)/.85 var(--serif); letter-spacing: -.02em; text-shadow: 0 10px 60px rgba(110, 79, 224, .55); }
 .hero-deck { max-width: 700px; margin: 18px 0 0; color: rgba(255, 255, 255, .9); font: 400 clamp(1.15rem, 2vw, 1.5rem)/1.35 var(--sans); }
-.hero-deck em { font-style: normal; color: var(--lilac); border-bottom: 1px solid rgba(201, 184, 255, .5); }
 .authors { margin-top: 26px; color: var(--lilac-2); font-size: 1.02rem; }
 .tbd { display: inline-block; padding: 5px 12px; border: 1px dashed rgba(201, 184, 255, .55); border-radius: 999px; color: var(--lilac); font: 500 12.5px var(--mono); letter-spacing: .04em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }

@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,6 +9,7 @@ const out = 'dist/static';
 const mediaFiles = JSON.parse(await readFile('assets/data/cdn.json', 'utf8'));
 const urls = Object.fromEntries(Object.entries(mediaFiles).map(([path, key]) =>
   [path, 'https://static.cdn.inspatio.cn/sido-page/' + key]));
+const paperPath = 'assets/paper.pdf';
 await rm('dist', { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 
@@ -28,8 +29,10 @@ for (const path of localFiles) {
 }
 
 let html = await readFile('index.html', 'utf8');
-const moduleEntries = [...html.matchAll(/<script type="module" src="([^"]+)"/g)].map(match => match[1]);
-const styles = [...html.matchAll(/<link rel="stylesheet" href="(assets\/[^"]+)"/g)].map(match => match[1]);
+let paperHtml = await readFile('paper.html', 'utf8');
+const pages = html + paperHtml;
+const moduleEntries = [...pages.matchAll(/<script type="module" src="([^"]+)"/g)].map(match => match[1]);
+const styles = [...new Set([...pages.matchAll(/<link rel="stylesheet" href="(assets\/[^"]+)"/g)].map(match => match[1]))];
 const classic = [...html.matchAll(/<script src="(assets\/[^"]+)"><\/script>/g)].map(match => match[1]);
 const settings = {
   outdir: out,
@@ -71,9 +74,38 @@ for (const [i, path] of classic.entries()) {
   html = html.replace('<script src="' + path + '"></script>', i === 0 ? '<script src="' + classicURL + '"></script>' : '');
 }
 html = html.replace(/\s*<script type="importmap">[\s\S]*?<\/script>/, '');
-html = html.replace(/(src|href|poster)="(assets\/[^"]+)"/g, (_, attr, path) => {
-  if (!urls[path]) throw new Error('Missing build asset: ' + path);
-  return attr + '="' + urls[path] + '"';
-});
+function rewriteAssetLinks(page) {
+  return page.replace(/(src|href|poster)="(assets\/[^"]+)"/g, (_, attr, path) => {
+    if (!urls[path]) throw new Error('Missing build asset: ' + path);
+    return attr + '="' + urls[path] + '"';
+  });
+}
+html = rewriteAssetLinks(html);
 html = html.replace('window.sidoAsset =', 'window.SIDO_ASSETS=' + JSON.stringify(urls) + ';window.sidoAsset =');
 await writeFile('dist/index.html', html);
+
+const pdfjs = 'node_modules/pdfjs-dist';
+const { version: pdfjsVersion } = JSON.parse(await readFile(pdfjs + '/package.json', 'utf8'));
+const pdfjsDir = 'static/pdfjs-' + pdfjsVersion;
+const pdfjsFiles = [
+  'LICENSE',
+  'legacy/build/pdf.worker.min.mjs',
+  'legacy/web/pdf_viewer.css',
+  'legacy/web/images',
+  'cmaps',
+  'iccs',
+  'standard_fonts',
+  'wasm',
+];
+await Promise.all(pdfjsFiles.map(path => cp(pdfjs + '/' + path, 'dist/' + pdfjsDir + '/' + path, { recursive: true })));
+if (!urls[paperPath]) {
+  urls[paperPath] = paperPath;
+  await mkdir('dist/assets', { recursive: true });
+  try {
+    await copyFile(paperPath, 'dist/' + paperPath);
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+}
+paperHtml = rewriteAssetLinks(paperHtml).replaceAll(pdfjs + '/', pdfjsDir + '/');
+await writeFile('dist/paper.html', paperHtml);

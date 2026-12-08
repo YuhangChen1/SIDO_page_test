@@ -66,7 +66,7 @@ export const scenes = [
   {
     id: 'S01',
     key: 's01',
-    title: 'Qianjin vise factory',
+    title: 'Industrial workshop',
     view: 'The assembly line',
     lighting: [
       { label: 'Night shift', image: 's01' },

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120b24">
+  <title>HiFiScenes · Paper</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="node_modules/pdfjs-dist/legacy/web/pdf_viewer.css">
+  <link rel="stylesheet" href="assets/css/sido.css">
+  <link rel="stylesheet" href="assets/css/paper.css">
+  <script type="module" src="assets/js/paper.js"></script>
+</head>
+<body class="paper-page" data-pdfjs-root="node_modules/pdfjs-dist/">
+  <main class="paper-main" aria-label="HiFiScenes paper">
+    <section class="paper-reader" aria-label="Paper PDF">
+      <div class="paper-toolbar" id="paper-toolbar" hidden>
+        <div class="paper-controls" role="group" aria-label="Page navigation">
+          <button type="button" id="paper-prev" aria-label="Previous page" disabled>‹</button>
+          <input type="number" id="paper-page-number" aria-label="Page number" min="1" step="1" value="1">
+          <span id="paper-page-count"></span>
+          <button type="button" id="paper-next" aria-label="Next page" disabled>›</button>
+        </div>
+        <div class="paper-controls" role="group" aria-label="Zoom">
+          <button type="button" id="paper-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="paper-fit">Fit width</button>
+          <button type="button" id="paper-zoom-in" aria-label="Zoom in">+</button>
+        </div>
+        <a class="btn btn-solid paper-download" id="paper-download" href="assets/paper.pdf" download="HiFiScenes.pdf">Download PDF</a>
+      </div>
+      <div class="paper-stage">
+        <div class="paper-status" id="paper-status" role="status">Loading paper…</div>
+        <div class="paper-viewport" id="paper-viewport" tabindex="0" role="region" aria-label="PDF pages" hidden>
+          <div class="pdfViewer"></div>
+        </div>
+      </div>
+      <noscript><p class="paper-noscript">Enable JavaScript to read the paper here, or <a href="assets/paper.pdf" target="_blank" rel="noopener">get the PDF</a>.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

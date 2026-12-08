@@ -1,0 +1,63 @@
+.paper-page {
+  color: var(--lilac-2);
+  background: var(--night);
+}
+
+.paper-reader {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.paper-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line-dark);
+  background: var(--plum);
+}
+
+.paper-controls { display: flex; align-items: center; gap: 4px; }
+.paper-controls button, .paper-controls input {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--line-dark);
+  border-radius: 8px;
+  color: var(--lilac-2);
+  background: var(--deep);
+  font: 500 .875rem/1 var(--sans);
+}
+.paper-controls button { cursor: pointer; }
+.paper-controls button:hover:enabled { background: var(--plum-2); }
+.paper-controls button:disabled { opacity: .4; cursor: default; }
+.paper-controls input {
+  width: 3.1rem;
+  appearance: textfield;
+  text-align: center;
+}
+.paper-controls input::-webkit-inner-spin-button { appearance: none; }
+.paper-controls span { padding: 0 4px; font: 400 .8rem var(--mono); white-space: nowrap; }
+.paper-download { min-height: 36px; margin-inline-start: auto; }
+
+.paper-stage { position: relative; flex: 1; }
+.paper-viewport { position: absolute; inset: 0; overflow: auto; }
+.paper-viewport:focus-visible { outline: 2px solid var(--lilac); outline-offset: -2px; }
+.paper-viewport .pdfViewer { --page-margin: 0 auto 12px; }
+.paper-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: var(--lilac);
+  text-align: center;
+}
+.paper-noscript { margin: 0; padding: 0 20px 20px; text-align: center; }
+
+@media (max-width: 560px) {
+  .paper-toolbar { gap: 8px; padding: 8px; }
+}

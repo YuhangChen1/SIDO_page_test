@@ -1,6 +1,6 @@
 # SIDO project page (preview)
 
-Build and preview the production page locally with Node.js 20 and npm.
+Build and preview the production page locally with Node.js 20.19 or later and npm.
 
 ```bash
 npm ci --include=dev
@@ -12,4 +12,8 @@ Open `http://localhost:8000`. Jenkins deploys the contents of `dist/`. The media
 
 For media updates, run `node scripts/prepare-cdn.mjs` from the source asset workspace. Upload the generated objects in `cdn-upload/` to `oss://inspatio-resource/sido-page/` and verify them before publishing the updated manifest. Content hashes let existing objects keep their URLs.
 
-Paper title, authors, links and BibTeX are placeholders (TBD).
+The Paper button opens `paper.html` in a new tab. The reader uses the published PDF in `assets/data/cdn.json`. A build without that entry uses the local `assets/paper.pdf` for preview.
+
+To serve the paper from the CDN, upload it under `sido-page/` with a content-hashed filename, `Content-Type: application/pdf` and `Content-Disposition: attachment; filename="HiFiScenes.pdf"`. Verify the CDN URL and add the filename under `assets/paper.pdf` in `assets/data/cdn.json`. The next build points the reader and download button at that URL.
+
+Author information and BibTeX are placeholders (TBD).
