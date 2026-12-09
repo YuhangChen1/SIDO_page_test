@@ -81,40 +81,6 @@ export function roomScroll(section, stage, change) {
     },
     { passive: false },
   );
-  let startTouch,
-    captured = false;
-  stage.addEventListener(
-    'touchstart',
-    (e) => {
-      startTouch = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null;
-      captured = false;
-    },
-    { passive: true },
-  );
-  stage.addEventListener(
-    'touchmove',
-    (e) => {
-      if (!startTouch || !eligible() || e.touches.length !== 1 || e.target.closest('button, input')) return;
-      const dy = startTouch[1] - e.touches[0].clientY,
-        dx = startTouch[0] - e.touches[0].clientX;
-      if (dy < 0) {
-        cancel();
-        return;
-      }
-      if (Math.abs(dx) > dy || dy < 9) return;
-      if (captured) {
-        if (e.cancelable) e.preventDefault();
-        return;
-      }
-      const n = next();
-      if (n !== undefined) {
-        if (e.cancelable) e.preventDefault();
-        captured = true;
-        go(n);
-      }
-    },
-    { passive: false },
-  );
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' || e.key === 'PageUp' || e.key === 'ArrowUp') cancel();
   });

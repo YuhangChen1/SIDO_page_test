@@ -30,6 +30,9 @@ section[id], [id='bev-panel'] { scroll-margin-top: 66px; }
 #explore { scroll-margin-top: 0; }
 #explore .wrap { padding-top: 76px; }
 html { scroll-behavior: smooth; background: var(--deep); }
+@media (pointer: coarse) {
+  html, body { overscroll-behavior-y: contain; }
+}
 body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.6 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 body.intro-lock { overflow: hidden; }
 img { max-width: 100%; display: block; }

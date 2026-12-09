@@ -30,6 +30,7 @@ export function initRoom(openRecording) {
     canvas = $('room-canvas'),
     list = $('room-tasks'),
     hotspots = $('room-hotspots');
+  const touch = matchMedia('(pointer: coarse)').matches;
   const detail = $('room-detail'),
     title = $('room-title'),
     next = $('room-next'),
@@ -79,6 +80,7 @@ export function initRoom(openRecording) {
         scanEye = false;
         scanYaw = scanPitch = 0;
         scanControls.hidden = routeMode !== 'scan';
+        if (routeMode === 'scan') prepareTask(0);
         scanView.textContent = 'View in 3DGS';
         for (const choice of routeButtons) choice.setAttribute('aria-pressed', String(choice === button));
         schedule();
@@ -294,7 +296,7 @@ export function initRoom(openRecording) {
   function prepareOverview() {
     if (scanRequested) return;
     scanRequested = true;
-    prepareTask(0);
+    if (!touch) prepareTask(0);
     motion('capture-route-109')
       .then((points) => {
         scanPoints = points.map(vec);
@@ -642,8 +644,10 @@ export function initRoom(openRecording) {
         route.map((f) => vec(f.p)),
         '#ffbc76',
       );
-      renderPreview = go2RoomPreview(previewCanvas, space, dog);
-      renderPreview(0);
+      if (!touch) {
+        renderPreview = go2RoomPreview(previewCanvas, space, dog);
+        renderPreview(0);
+      }
       inspection = robotPerspective(
         space,
         dog,

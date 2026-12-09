@@ -14,11 +14,12 @@ export const smooth = (x) => {
 export const between = (x, a, b) => smooth((x - a) / (b - a));
 export const vec = (a) => new T.Vector3(...a);
 export function studio(canvas) {
+  const touch = matchMedia('(pointer: coarse)').matches;
   const renderer = new T.WebGLRenderer({
     canvas,
-    antialias: true,
+    antialias: !touch,
     alpha: false,
-    powerPreference: 'high-performance',
+    powerPreference: touch ? 'low-power' : 'high-performance',
   });
   renderer.toneMapping = T.ACESFilmicToneMapping;
   const world = new T.Scene();
@@ -38,7 +39,9 @@ export function studio(canvas) {
       h = canvas.clientHeight;
     if (w && h) {
       // Match the display in Capture while keeping large viewports within five megapixels.
-      const ratio = inspectDetail
+      const ratio = touch
+        ? Math.min(devicePixelRatio, 1.5, Math.sqrt(1_000_000 / (w * h)))
+        : inspectDetail
         ? Math.min(devicePixelRatio, Math.sqrt(5_000_000 / (w * h)))
         : Math.min(devicePixelRatio, 1.5);
       renderer.setDrawingBufferSize(w, h, ratio);
