@@ -356,7 +356,7 @@
     const list = $('#bev-list'); const img = $('#bev-img'); const meta = $('#bev-meta');
     const load = (b) => {
       $$('button', list).forEach((x) => x.setAttribute('aria-selected', String(x.dataset.k === b.key)));
-      img.src = window.sidoAsset(`assets/img/bev/${b.key}.webp`);
+      img.src = window.sidoAsset(b.image);
       img.alt = `Top-down cut-away of real scene ${b.key} (${b.l3})`;
       meta.innerHTML = `<h5>${esc(b.l3)}</h5><dl><dt>scene</dt><dd>${b.key}</dd><dt>type</dt><dd>${esc(b.l2)}</dd><dt>floor area</dt><dd>${fmt(b.area)} m²</dd><dt>object instances</dt><dd>${fmt(b.n)}</dd></dl>`;
     };

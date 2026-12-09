@@ -8,7 +8,9 @@ const paperPath = 'assets/paper.pdf';
 const manifest = {};
 try {
   const published = JSON.parse(await readFile(manifestPath, 'utf8'));
-  if (published[paperPath]) manifest[paperPath] = published[paperPath];
+  for (const [path, key] of Object.entries(published)) {
+    if (path === paperPath || path.startsWith('assets/video/syn-demo/')) manifest[path] = key;
+  }
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }

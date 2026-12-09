@@ -70,7 +70,7 @@
   <header class="site-header" id="top">
     <a class="brand" href="#hero" aria-label="Back to top"><img src="assets/img/mark.svg" alt="" width="22" height="22"><span>HiFiScenes</span></a>
     <nav class="header-nav" aria-label="Sections">
-      <a href="#watch">Video</a><a href="#overview">Overview</a><a href="#real">HiFiScenes-Real</a><a href="#syn">HiFiScenes-Syn</a><a href="#explore">Explore 3D</a><a href="#bibtex">BibTeX</a>
+      <a href="#watch">Video</a><a href="#overview">Overview</a><a href="#real">HiFiScenes-Real</a><a href="#syn">HiFiScenes-Syn</a><a href="#explore">Scene previews</a><a href="#bibtex">BibTeX</a>
     </nav>
   </header>
 
@@ -252,34 +252,16 @@
       </div>
     </section>
 
-    <!-- ======================= EXPLORE (World-Anything-style viewer) ======================= -->
-    <section class="section section-dark tight" id="explore" data-section="Explore 3D" data-copy="Recolour, drop and pull apart a synthetic scene in your browser.">
+    <!-- ======================= SCENE PREVIEWS ======================= -->
+    <section class="section section-dark tight" id="explore" data-section="Scene previews" data-copy="Video previews of generated indoor scenes.">
       <div class="wrap wide">
-        <div class="viewer" id="viewer">
-          <aside class="v-side" id="v-side" aria-label="Scenes"><h5>HiFiScenes-Syn scenes</h5></aside>
-          <div class="v-main" id="v-main">
-            <canvas id="v-canvas" tabindex="0" aria-label="Interactive 3D scene"></canvas>
-            <div class="v-float v-info" id="v-info"></div>
-            <div class="v-float v-tools" id="v-tools">
-              <h6>Colour</h6>
-              <div class="seg dark" id="v-color">
-                <button type="button" data-c="app" aria-pressed="true">Appearance</button><button type="button" data-c="inst" aria-pressed="false">Instances</button><button type="button" data-c="cat" aria-pressed="false">Category</button>
-              </div>
-              <h6>Object level</h6>
-              <button type="button" class="vbtn primary" id="v-drop"><svg viewBox="0 0 24 24"><path d="M12 3v14M6 11l6 6 6-6M5 21h14"/></svg>Drop objects in</button>
-              <label class="vslider">Pull apart <input type="range" id="v-explode" min="0" max="1" step="0.01" value="0"></label>
-              <label class="vchk"><input type="checkbox" id="v-arch" checked> Walls &amp; floor (cut at 1.5&nbsp;m)</label>
-              <label class="vchk"><input type="checkbox" id="v-rot"> Auto-rotate</label>
-              <div class="vrow"><button type="button" class="vbtn" id="v-top">Top view</button><button type="button" class="vbtn" id="v-reset">Reset</button></div>
-            </div>
-            <div class="v-float v-legend" id="v-legend" hidden></div>
-            <div class="v-float v-sel" id="v-sel" hidden></div>
-            <div class="tip dark" id="v-tip" hidden></div>
-            <div class="v-loading" id="v-loading" hidden><span></span><b id="v-load-text">Loading scene…</b></div>
-            <div class="v-hint">Drag to orbit · scroll to zoom · right-drag to pan · click an object</div>
-          </div>
+        <div class="syn-reel">
+          <aside class="syn-reel-side" aria-labelledby="syn-reel-title">
+            <h4 id="syn-reel-title">HiFiScenes-Syn scenes</h4>
+            <ul id="syn-reel-scenes"></ul>
+          </aside>
+          <video id="syn-reel" autoplay muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="HiFiScenes-Syn scene previews"></video>
         </div>
-        <p class="note light">Meshes are simplified for the web (about 0.3&nbsp;M triangles per scene; ceilings removed and walls, doors and windows cut at 1.5&nbsp;m; procedural materials reduced to flat colours). The released Blender projects keep full geometry and materials.</p>
 
         <div class="split dark">
           <figure class="panel chart-panel dark">
@@ -302,7 +284,7 @@
         <h2 class="caption-rule">BIBTEX</h2>
         <div class="bib"><button type="button" class="copy" id="bib-copy">Copy</button><pre id="bib-text">@misc{hifiscenes2026,
   title  = {HiFiScenes: High-Fidelity 3D Scenes and Object Assets with Physical Properties},
-  author = {[TBD]},
+  author = {{InSpatio Team} and {Kosmo Team}},
   year   = {2026},
   note   = {Citation will be updated when the paper is public}
 }</pre></div>
@@ -311,7 +293,7 @@
   </main>
 
   <footer class="footer">
-    <p>HiFiScenes project page. Page layout inspired by the EASG and HABI-12K project pages. 3D viewer built with three.js (MIT).</p>
+    <p>HiFiScenes project page. Page layout inspired by the EASG and HABI-12K project pages. 3D demos built with three.js (MIT).</p>
   </footer>
 
   <script src="assets/data/video.js"></script>
@@ -319,7 +301,7 @@
   <script src="assets/data/real.js"></script>
   <script src="assets/data/syn.js"></script>
   <script src="assets/js/sido.js"></script>
-  <script type="module" src="assets/js/viewer.js"></script>
+  <script type="module" src="assets/js/syn-reel.js"></script>
   <script type="module" src="assets/js/watch.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@ await rm('dist', { recursive: true, force: true });
 await mkdir(out, { recursive: true });
 
 const localFiles = [
+  'assets/data/syn-reel-thumbnails.webp',
   'lib/three/examples/jsm/libs/draco/gltf/draco_decoder.js',
   'lib/three/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js',
   'lib/physx/LICENSE-PhysX.txt',
