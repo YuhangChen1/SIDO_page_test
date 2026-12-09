@@ -3,21 +3,15 @@ const menu = document.querySelector('#syn-reel-scenes');
 const cdn = 'https://static.cdn.inspatio.cn/sido-page/';
 const thumbnailPath = 'assets/data/syn-reel-thumbnails.webp';
 // The sprite contains one 140 × 104 frame per scene, stacked in this order.
-const thumbnailIds = ['025', '029', '035', '058', '081', '089', '105', '118', '131', '135', '178', '188'];
+const thumbnailIds = ['025', '035', '058', '089', '105', '118'];
 // December 7 delivery: scene_summary.csv and distinct normalized labels in object_instances.parquet.
 const sceneStats = {
   '025': { category: 'Industrial manufacturing', placements: 402, regions: 14, labels: 81 },
-  '029': { category: 'Industrial manufacturing', placements: 466, regions: 16, labels: 89 },
   '035': { category: 'Warehousing', placements: 4483, regions: 12, labels: 51 },
   '058': { category: 'Warehousing', placements: 759, regions: 11, labels: 45 },
-  '081': { category: 'Retail', placements: 2300, regions: 8, labels: 80 },
   '089': { category: 'Retail', placements: 6494, regions: 15, labels: 99 },
   '105': { category: 'Restaurant', placements: 662, regions: 13, labels: 144 },
   '118': { category: 'Restaurant', placements: 722, regions: 14, labels: 153 },
-  '131': { category: 'Hotel', area: 361, placements: 191, regions: 13, labels: 93 },
-  '135': { category: 'Hotel' },
-  '178': { category: 'Residential', placements: 167, regions: 10, labels: 94 },
-  '188': { category: 'Residential', area: 81, placements: 173, regions: 8, labels: 111 },
 };
 const number = new Intl.NumberFormat('en-US');
 
